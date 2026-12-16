@@ -34,6 +34,13 @@ painters — no image files, no network, no build step.
 - A shrinking clock per world (2:30 down to 2:10), time bonus for
   finishing early, synthesized sound, world chips to jump between the
   eight scenes, and a campaign score across all of them.
+- Three modes on one button: **Campaign** (the classic clock),
+  **Sprint** (half the clock, double every score) and **Relaxed**
+  (no clock pressure at all).
+- A **FEVER meter** fills with your streak; at streak ×5 it ignites
+  and every find pays double until a miss cools it. Finds burst
+  confetti over both panels, and every cleared world earns a
+  **S/A/B/C grade** from time left and misses.
 
 8 worlds × 10 lies = **80 differences** in this edition — double the
 40 of the first cut, with four brand-new painted backgrounds (market

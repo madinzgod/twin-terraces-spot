@@ -83,6 +83,23 @@ body {
 }
 .dot.on { background: #06d6a0; }
 
+#fever-row {
+  display: flex; align-items: center; gap: 10px;
+  max-width: 760px; margin: 7px auto 0;
+  font-size: 12px; font-weight: 900; letter-spacing: 2px; color: #b45309;
+}
+#fever-track {
+  flex: 1; height: 13px; border-radius: 7px; overflow: hidden;
+  background: #f3e2c2; border: 2px solid #17301f;
+}
+#fever-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #ffd166, #fb8500, #e63946);
+  transition: width 0.25s ease;
+}
+#fever-label { letter-spacing: 0.4px; color: #46614d; font-size: 13px; }
+#mode-btn { background: #ffe5ec; }
+
 #controls, #world-strip {
   display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 8px;
 }

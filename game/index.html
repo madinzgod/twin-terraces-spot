@@ -42,7 +42,13 @@
   <p id="message" role="status"></p>
   <div id="dots" aria-label="differences found"></div>
 
+  <div id="fever-row">
+    <span>FEVER</span>
+    <div id="fever-track"><div id="fever-bar"></div></div>
+    <span id="fever-label">streak to ignite ×2 score</span>
+  </div>
   <nav id="controls">
+    <button id="mode-btn">Mode: Campaign</button>
     <button id="hint-btn">Hint (3) · H</button>
     <button id="blink-btn">Hold to BLINK-compare · B</button>
     <button id="retry-btn">Retry world · R</button>
@@ -72,6 +78,9 @@ const game = new TwinTerracesGame({
   message: document.getElementById('message'),
   dots: document.getElementById('dots'),
   hintBtn: document.getElementById('hint-btn'),
+  modeBtn: document.getElementById('mode-btn'),
+  feverBar: document.getElementById('fever-bar'),
+  feverLabel: document.getElementById('fever-label'),
   blinkBtn: document.getElementById('blink-btn'),
   retryBtn: document.getElementById('retry-btn'),
   restartBtn: document.getElementById('restart-btn'),

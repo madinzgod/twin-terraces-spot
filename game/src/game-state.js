@@ -16,6 +16,9 @@ export class TwinTerracesGame {
     this.totalFound = 0;
     this.cleared = new Set();
     this.loupe = null; // {panel: 0|1, x, y} while the mouse hovers a panel
+    this.mode = 'campaign'; // campaign | sprint | relaxed
+    this.confetti = []; // celebratory particles over both panels
+    this.grades = {}; // world index -> S/A/B/C letter
     this.campaignFound = new Set(); // "world:diff" across the whole campaign
     this.resetWorld(0);
     this.bindInput();
@@ -33,7 +36,10 @@ export class TwinTerracesGame {
     this.streak = 0;
     this.misses = 0;
     this.hintsLeft = 3;
-    this.timeLeft = this.scene.time;
+    this.timeLeft = this.mode === 'sprint'
+      ? Math.round(this.scene.time / 2)
+      : this.scene.time;
+    this.worldTime = this.timeLeft;
     this.playing = true;
     this.blink = false;
     this.hintIndex = -1;
@@ -58,6 +64,8 @@ export class TwinTerracesGame {
     this.drawAmbient(right.getContext('2d'));
     this.drawMarkers(left.getContext('2d'));
     this.drawMarkers(right.getContext('2d'));
+    this.drawConfetti(left.getContext('2d'));
+    this.drawConfetti(right.getContext('2d'));
     if (this.loupe) this.drawLoupe(this.loupe.panel === 0 ? left : right);
     this.updateHud();
   }
@@ -159,6 +167,46 @@ export class TwinTerracesGame {
     }
   }
 
+  burstConfetti(at) {
+    const colours = ['#ef476f', '#ffd166', '#06d6a0', '#4361ee', '#fb8500'];
+    for (let i = 0; i < 26; i++) {
+      const a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 130;
+      this.confetti.push({
+        x: at.x, y: at.y,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v - 70,
+        born: performance.now(), life: 750 + Math.random() * 450,
+        colour: colours[i % colours.length], size: 3 + Math.random() * 4,
+      });
+    }
+  }
+
+  drawConfetti(ctx) {
+    const now = performance.now();
+    this.confetti = this.confetti.filter((p) => now - p.born < p.life);
+    for (const p of this.confetti) {
+      const dt = (now - p.born) / 1000;
+      const x = p.x + p.vx * dt, y = p.y + p.vy * dt + 190 * dt * dt;
+      ctx.save();
+      ctx.globalAlpha = 1 - (now - p.born) / p.life;
+      ctx.translate(x, y); ctx.rotate(dt * 7 + p.size);
+      ctx.fillStyle = p.colour;
+      ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      ctx.restore();
+    }
+  }
+
+  cycleMode() {
+    const order = ['campaign', 'sprint', 'relaxed'];
+    this.mode = order[(order.indexOf(this.mode) + 1) % order.length];
+    this.resetWorld(this.sceneIndex);
+    this.message = this.mode === 'sprint'
+      ? 'SPRINT: half the clock, double every score.'
+      : this.mode === 'relaxed'
+        ? 'RELAXED: no clock pressure — hunt at your pace.'
+        : 'CAMPAIGN: the classic clock, world after world.';
+    this.renderAll();
+  }
+
   updateHud() {
     const e = this.els;
     e.worldName.textContent = `${this.sceneIndex + 1}/${SCENES.length} · ${this.scene.name}`;
@@ -169,7 +217,18 @@ export class TwinTerracesGame {
     e.streak.textContent = this.streak > 1 ? `STREAK ×${this.streak}` : '—';
     const t = Math.max(0, Math.ceil(this.timeLeft));
     e.timer.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-    e.timerBar.style.width = `${Math.max(0, this.timeLeft / this.scene.time * 100)}%`;
+    e.timerBar.style.width = `${Math.max(0, this.timeLeft / (this.worldTime || this.scene.time) * 100)}%`;
+    if (e.feverBar) {
+      const fever = Math.min(1, this.streak / 5);
+      e.feverBar.style.width = `${fever * 100}%`;
+      e.feverLabel.textContent = this.streak >= 5
+        ? 'FEVER ×2 SCORE — keep the streak alive!'
+        : this.streak > 1
+          ? `streak ×${this.streak} — ${5 - this.streak} more to ignite ×2`
+          : 'streak to ignite ×2 score';
+    }
+    if (e.modeBtn) e.modeBtn.textContent =
+      `Mode: ${this.mode[0].toUpperCase()}${this.mode.slice(1)}`;
     e.timerBar.className = this.timeLeft < 30 ? 'timer-fill danger' : 'timer-fill';
     e.message.textContent = this.message;
     e.hintBtn.textContent = `Hint (${this.hintsLeft}) · H`;
@@ -201,7 +260,10 @@ export class TwinTerracesGame {
       this.campaignFound.add(`${this.sceneIndex}:${best}`);
       this.totalFound++;
       this.streak++;
-      const gained = 100 + (this.streak - 1) * 25;
+      const feverMul = this.streak >= 5 ? 2 : 1;
+      const sprintMul = this.mode === 'sprint' ? 2 : 1;
+      const gained = (100 + (this.streak - 1) * 25) * feverMul * sprintMul;
+      this.burstConfetti(diffMarker(this.scene, this.scene.diffs[best]));
       this.score += gained;
       this.hintIndex = -1;
       sfx.playFind(this.streak);
@@ -231,10 +293,16 @@ export class TwinTerracesGame {
     this.cleared.add(this.sceneIndex);
     const bonus = Math.ceil(this.timeLeft) * 2;
     this.score += bonus;
+    const frac = this.worldTime ? this.timeLeft / this.worldTime : 0;
+    const grade = this.misses === 0 && frac > 0.35 ? 'S'
+      : frac > 0.3 ? 'A' : frac > 0.15 ? 'B' : 'C';
+    this.grades[this.sceneIndex] = grade;
+    for (let i = 0; i < 5; i++)
+      this.burstConfetti({ x: 80 + i * 100, y: 120 + (i % 2) * 60 });
     sfx.playWorldClear();
     this.message = this.cleared.size === SCENES.length
       ? `ALL ${SCENES.length} WORLDS CLEAR — ${TOTAL_DIFFS}/${TOTAL_DIFFS} lies found. Score ${this.score}.`
-      : `${this.scene.name} clear! Time bonus +${bonus}. Pick the next world below.`;
+      : `${this.scene.name} clear — GRADE ${grade}! Time bonus +${bonus}. Pick the next world below.`;
   }
 
   timeUp() {
@@ -285,6 +353,8 @@ export class TwinTerracesGame {
       canvas.addEventListener('pointerleave', () => { this.loupe = null; });
     });
     this.els.hintBtn.addEventListener('click', () => this.useHint());
+    if (this.els.modeBtn)
+      this.els.modeBtn.addEventListener('click', () => this.cycleMode());
     this.els.retryBtn.addEventListener('click', () => this.resetWorld(this.sceneIndex));
     this.els.restartBtn.addEventListener('click', () => this.startCampaign());
     const blinkBtn = this.els.blinkBtn;
@@ -323,7 +393,7 @@ export class TwinTerracesGame {
     this.lastTick = now;
     if (this.playing) {
       const before = Math.ceil(this.timeLeft);
-      this.timeLeft -= dt;
+      if (this.mode !== 'relaxed') this.timeLeft -= dt;
       if (this.timeLeft <= 10 && Math.ceil(this.timeLeft) !== before && this.timeLeft > 0)
         sfx.playTick();
       if (this.timeLeft <= 0) { this.timeLeft = 0; this.timeUp(); }
@@ -367,7 +437,9 @@ export class TwinTerracesGame {
         y: Math.min(326, Math.max(104, hiding.m.y)),
       };
     }
-    this.message = `${this.scene.place}. ${this.remaining} lies still hiding — loupe at 2×.`;
+    if (foundCount > 0)
+      this.burstConfetti(diffMarker(this.scene, this.scene.diffs[foundCount - 1]));
+    this.message = `${this.scene.place}. ${this.remaining} lies still hiding — loupe at 2×, fever rising.`;
     this.renderAll();
   }
 }
