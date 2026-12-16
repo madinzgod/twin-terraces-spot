@@ -47,8 +47,11 @@
     <div id="fever-track"><div id="fever-bar"></div></div>
     <span id="fever-label">streak to ignite ×2 score</span>
   </div>
+  <p id="versus-score">Versus 2P lives in the Mode button — find keeps turn, miss passes it</p>
   <nav id="controls">
     <button id="mode-btn">Mode: Campaign</button>
+    <button id="daily-btn">Daily Forge</button>
+    <button id="endless-btn">Endless Forge</button>
     <button id="hint-btn">Hint (3) · H</button>
     <button id="blink-btn">Hold to BLINK-compare · B</button>
     <button id="retry-btn">Retry world · R</button>
@@ -56,9 +59,11 @@
     <button id="mute-btn">Sound on</button>
   </nav>
   <nav id="world-strip" aria-label="worlds"></nav>
+  <p id="trophy-shelf">TROPHY SHELF — clear a world to earn a grade —</p>
   <footer>
     Hover for the 2× loupe · click where they disagree · arrows + Enter aim · miss = −5s ·
-    hold B to blink-compare · 32 daylight worlds, 384 hidden lies, fever ×2, grades S–C, every one painted by code
+    hold B to blink-compare · 32 daylight worlds, 384 hidden lies + Daily/Endless Forge remixes,
+    Versus 2P hotseat, fever ×2, trophy shelf, grades S–C, every one painted by code
   </footer>
 </main>
 <script type="module">
@@ -80,6 +85,10 @@ const game = new TwinTerracesGame({
   dots: document.getElementById('dots'),
   hintBtn: document.getElementById('hint-btn'),
   modeBtn: document.getElementById('mode-btn'),
+  dailyBtn: document.getElementById('daily-btn'),
+  endlessBtn: document.getElementById('endless-btn'),
+  versusScore: document.getElementById('versus-score'),
+  trophyShelf: document.getElementById('trophy-shelf'),
   feverBar: document.getElementById('fever-bar'),
   feverLabel: document.getElementById('fever-label'),
   blinkBtn: document.getElementById('blink-btn'),

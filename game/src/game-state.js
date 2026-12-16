@@ -6,6 +6,7 @@
 // worlds 17-32) under the fever meter, confetti and S-C grades.
 
 import { SCENES, paintScene, diffMarker, PANEL_W, PANEL_H } from './scenes-daylight.js';
+import { forgeEndlessWorld, dailyForgeSeed } from './scenes-expansion.js';
 import * as sfx from './audio-synth.js';
 
 export const TOTAL_DIFFS = SCENES.reduce((n, s) => n + s.diffs.length, 0);
@@ -22,6 +23,12 @@ export class TwinTerracesGame {
     this.confetti = []; // celebratory particles over both panels
     this.grades = {}; // world index -> S/A/B/C letter
     this.campaignFound = new Set(); // "world:diff" across the whole campaign
+    // v7 systems: versus hotseat, forge worlds, trophy shelf stats
+    this.versus = { turn: 0, scores: [0, 0], finds: [0, 0] };
+    this.forgedScene = null; // Daily/Endless Forge override scene
+    this.bestStreak = 0;
+    this.totalMisses = 0;
+    this.forgeClears = 0;
     this.resetWorld(0);
     this.bindInput();
     this.lastTick = performance.now();
@@ -29,10 +36,11 @@ export class TwinTerracesGame {
     requestAnimationFrame(this.loop);
   }
 
-  get scene() { return SCENES[this.sceneIndex]; }
+  get scene() { return this.forgedScene || SCENES[this.sceneIndex]; }
   get remaining() { return this.scene.diffs.length - this.found.size; }
 
   resetWorld(index) {
+    this.forgedScene = null;
     this.sceneIndex = index;
     this.found = new Set();
     this.streak = 0;
@@ -198,20 +206,44 @@ export class TwinTerracesGame {
   }
 
   cycleMode() {
-    const order = ['campaign', 'sprint', 'relaxed'];
+    const order = ['campaign', 'sprint', 'relaxed', 'versus'];
     this.mode = order[(order.indexOf(this.mode) + 1) % order.length];
+    if (this.mode === 'versus')
+      this.versus = { turn: 0, scores: [0, 0], finds: [0, 0] };
     this.resetWorld(this.sceneIndex);
     this.message = this.mode === 'sprint'
       ? 'SPRINT: half the clock, double every score.'
       : this.mode === 'relaxed'
         ? 'RELAXED: no clock pressure — hunt at your pace.'
-        : 'CAMPAIGN: the classic clock, world after world.';
+        : this.mode === 'versus'
+          ? 'VERSUS 2P: Player 1 starts. A find keeps your turn, a miss passes it. Most points wins the world.'
+          : 'CAMPAIGN: the classic clock, world after world.';
+    this.renderAll();
+  }
+
+  // The Forge: a seeded remix of a painted world with twelve fresh
+  // lies. Daily uses today's date seed (everyone hunts the same
+  // forged picture); Endless rolls a new seed every press, so the
+  // campaign's 384 lies become an unbounded hunt.
+  startForge(daily) {
+    const seed = daily ? dailyForgeSeed() : Math.floor(Math.random() * 900000) + 1000;
+    const forged = forgeEndlessWorld(seed);
+    this.resetWorld(this.sceneIndex);
+    this.forgedScene = forged;
+    this.timeLeft = forged.time || 150;
+    this.worldTime = this.timeLeft;
+    this.playing = true;
+    this.message = daily
+      ? `DAILY FORGE ${seed}: today's shared remix — twelve fresh lies, same for every hunter.`
+      : `ENDLESS FORGE #${seed}: a brand-new lying picture. Clear it, forge another.`;
     this.renderAll();
   }
 
   updateHud() {
     const e = this.els;
-    e.worldName.textContent = `${this.sceneIndex + 1}/${SCENES.length} · ${this.scene.name}`;
+    e.worldName.textContent = this.forgedScene
+      ? `FORGE · ${this.scene.name}`
+      : `${this.sceneIndex + 1}/${SCENES.length} · ${this.scene.name}`;
     e.remaining.textContent = String(this.remaining);
     e.foundCount.textContent = `${this.found.size} found`;
     if (e.campaign) e.campaign.textContent = `${this.campaignFound.size}/${TOTAL_DIFFS}`;
@@ -231,6 +263,22 @@ export class TwinTerracesGame {
     }
     if (e.modeBtn) e.modeBtn.textContent =
       `Mode: ${this.mode[0].toUpperCase()}${this.mode.slice(1)}`;
+    if (e.versusScore) {
+      const v = this.versus;
+      e.versusScore.textContent = this.mode === 'versus'
+        ? `P1 ${v.scores[0]} (${v.finds[0]} finds) · P2 ${v.scores[1]} (${v.finds[1]} finds) · Player ${v.turn + 1} to hunt`
+        : 'Versus 2P lives in the Mode button — find keeps turn, miss passes it';
+    }
+    if (e.trophyShelf) {
+      const shelf = Object.entries(this.grades)
+        .map(([w, g]) => `${SCENES[w].name.split(' ')[0]}:${g}`).join(' · ');
+      const shots = this.totalFound + this.totalMisses;
+      const acc = shots ? Math.round(this.totalFound / shots * 100) : 100;
+      e.trophyShelf.textContent =
+        `TROPHY SHELF ${shelf || '— clear a world to earn a grade —'}` +
+        ` · best streak ×${this.bestStreak} · accuracy ${acc}%` +
+        ` · forge clears ${this.forgeClears}`;
+    }
     e.timerBar.className = this.timeLeft < 30 ? 'timer-fill danger' : 'timer-fill';
     e.message.textContent = this.message;
     e.hintBtn.textContent = `Hint (${this.hintsLeft}) · H`;
@@ -267,15 +315,24 @@ export class TwinTerracesGame {
       const gained = (100 + (this.streak - 1) * 25) * feverMul * sprintMul;
       this.burstConfetti(diffMarker(this.scene, this.scene.diffs[best]));
       this.score += gained;
+      this.bestStreak = Math.max(this.bestStreak, this.streak);
+      if (this.mode === 'versus') {
+        this.versus.scores[this.versus.turn] += gained;
+        this.versus.finds[this.versus.turn]++;
+      }
       this.hintIndex = -1;
       sfx.playFind(this.streak);
       this.message = `Found (${this.found.size}/${this.scene.diffs.length}): ` +
         `${this.scene.diffs[best].label}. +${gained}` +
-        (this.streak > 1 ? ` · streak ×${this.streak}` : '');
+        (this.streak > 1 ? ` · streak ×${this.streak}` : '') +
+        (this.mode === 'versus'
+          ? ` · Player ${this.versus.turn + 1} keeps the turn` : '');
       if (this.remaining === 0) this.worldCleared();
     } else {
       this.misses++;
+      this.totalMisses++;
       this.streak = 0;
+      if (this.mode === 'versus') this.versus.turn = 1 - this.versus.turn;
       this.timeLeft = Math.max(0, this.timeLeft - 5);
       this.flash = { x, y, until: performance.now() + 650 };
       sfx.playMiss();
@@ -302,7 +359,15 @@ export class TwinTerracesGame {
     for (let i = 0; i < 5; i++)
       this.burstConfetti({ x: 80 + i * 100, y: 120 + (i % 2) * 60 });
     sfx.playWorldClear();
-    this.message = this.cleared.size === SCENES.length
+    if (this.forgedScene) this.forgeClears++;
+    const [p1, p2] = this.versus.scores;
+    this.message = this.mode === 'versus'
+      ? (p1 === p2
+        ? `VERSUS DRAW ${p1}–${p2}! GRADE ${grade}. Rematch on the next world.`
+        : `PLAYER ${p1 > p2 ? 1 : 2} WINS ${Math.max(p1, p2)}–${Math.min(p1, p2)}! GRADE ${grade}. Next world, loser starts.`)
+      : this.forgedScene
+        ? `FORGED WORLD CLEAR — GRADE ${grade}! Forge clears: ${this.forgeClears}. Roll another seed.`
+        : this.cleared.size === SCENES.length
       ? `ALL ${SCENES.length} WORLDS CLEAR — ${TOTAL_DIFFS}/${TOTAL_DIFFS} lies found. Score ${this.score}.`
       : `${this.scene.name} clear — GRADE ${grade}! Time bonus +${bonus}. Pick the next world below.`;
   }
@@ -357,6 +422,10 @@ export class TwinTerracesGame {
     this.els.hintBtn.addEventListener('click', () => this.useHint());
     if (this.els.modeBtn)
       this.els.modeBtn.addEventListener('click', () => this.cycleMode());
+    if (this.els.dailyBtn)
+      this.els.dailyBtn.addEventListener('click', () => this.startForge(true));
+    if (this.els.endlessBtn)
+      this.els.endlessBtn.addEventListener('click', () => this.startForge(false));
     this.els.retryBtn.addEventListener('click', () => this.resetWorld(this.sceneIndex));
     this.els.restartBtn.addEventListener('click', () => this.startCampaign());
     const blinkBtn = this.els.blinkBtn;
@@ -439,6 +508,14 @@ export class TwinTerracesGame {
         y: Math.min(326, Math.max(104, hiding.m.y)),
       };
     }
+    // v7 staging: versus scoreboard mid-duel, trophy shelf stocked
+    this.mode = 'versus';
+    this.versus = { turn: 0, scores: [650, 425], finds: [4, 3] };
+    this.bestStreak = 6;
+    this.totalMisses = 2;
+    this.forgeClears = 3;
+    for (let w = 0; w < worldIndex; w++)
+      this.grades[w] = ['S', 'A', 'S', 'B'][w % 4];
     if (foundCount > 0)
       this.burstConfetti(diffMarker(this.scene, this.scene.diffs[foundCount - 1]));
     this.message = `${this.scene.place}. ${this.remaining} lies still hiding — loupe at 2×, fever rising.`;

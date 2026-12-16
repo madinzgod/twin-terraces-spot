@@ -11,7 +11,7 @@ body {
   display: flex; justify-content: center;
 }
 
-#app { width: 1240px; max-width: 98vw; padding: 8px 10px 10px; }
+#app { width: 1070px; max-width: 98vw; padding: 6px 10px 8px; }
 
 #hud {
   display: flex; align-items: stretch; gap: 12px;
@@ -72,8 +72,8 @@ body {
 }
 
 #message {
-  text-align: center; font-size: 20px; font-weight: 800;
-  margin-top: 8px; min-height: 25px; color: #17301f;
+  text-align: center; font-size: 17px; font-weight: 800;
+  margin-top: 6px; min-height: 22px; color: #17301f;
 }
 
 #dots { display: flex; justify-content: center; gap: 9px; margin-top: 5px; }
@@ -99,13 +99,20 @@ body {
 }
 #fever-label { letter-spacing: 0.4px; color: #46614d; font-size: 13px; }
 #mode-btn { background: #ffe5ec; }
+#daily-btn { background: #d9f7ec; }
+#endless-btn { background: #e0e7ff; }
+#versus-score {
+  text-align: center; margin: 6px auto 0; font-size: 15px; font-weight: 900;
+  color: #7c2d12; background: #fff7e6; border: 3px solid #17301f;
+  border-radius: 999px; padding: 4px 18px; max-width: 900px;
+}
 
 #controls, #world-strip {
   display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 8px;
 }
 button {
-  font: inherit; font-size: 15px; font-weight: 800;
-  padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 800;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
   border: 3px solid #17301f; background: #ffffff; color: #17301f;
   box-shadow: 0 4px 0 rgba(23, 48, 31, 0.85);
 }
@@ -114,10 +121,16 @@ button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(23, 48, 31,
 #hint-btn { background: #ffd166; }
 #blink-btn { background: #a8dadc; }
 #world-strip { gap: 4px; max-width: 1180px; margin-left: auto; margin-right: auto; }
-.world-chip { font-size: 11px; padding: 3px 8px; border-width: 2px; box-shadow: 0 2px 0 rgba(23, 48, 31, 0.85); }
+.world-chip { font-size: 10px; padding: 2px 7px; border-width: 2px; box-shadow: 0 2px 0 rgba(23, 48, 31, 0.85); }
 .world-chip.active { background: #14532d; color: #fff; }
 .world-chip.cleared { border-color: #06a37a; background: #d9f7ec; }
 .world-chip.active.cleared { background: #14532d; }
+
+#trophy-shelf {
+  text-align: center; margin: 8px auto 0; font-size: 13px; font-weight: 800;
+  color: #14532d; background: #ecfdf5; border: 2px dashed #06a37a;
+  border-radius: 12px; padding: 5px 14px; max-width: 1100px;
+}
 
 footer {
   text-align: center; margin-top: 8px; font-size: 14px;

@@ -33,9 +33,18 @@ painters — no image files, no network, no build step.
 - A shrinking clock per world (2:30 down to 2:10), time bonus for
   finishing early, synthesized sound, world chips to jump between the
   32 scenes, and a campaign score across all of them.
-- Three modes on one button: **Campaign** (the classic clock),
-  **Sprint** (half the clock, double every score) and **Relaxed**
-  (no clock pressure at all).
+- Four modes on one button: **Campaign** (the classic clock),
+  **Sprint** (half the clock, double every score), **Relaxed**
+  (no clock pressure at all) and **Versus 2P** hotseat — two hunters
+  share one screen, a find keeps your turn, a miss passes it, and the
+  versus scoreboard crowns the winner of every world.
+- **Daily Forge** and **Endless Forge**: seeded remixes re-lie a
+  painted world with twelve fresh differences — Daily is the same
+  forged picture for everyone today, Endless rolls a new seed every
+  press, so the 384 campaign lies become an unbounded hunt.
+- A **trophy shelf** under the world chips collects every S/A/B/C
+  grade you earn, your best streak, lifetime accuracy and forge
+  clears.
 - A **FEVER meter** fills with your streak; at streak ×5 it ignites
   and every find pays double until a miss cools it. Finds burst
   confetti over both panels, and every cleared world earns a
@@ -43,7 +52,9 @@ painters — no image files, no network, no build step.
 
 32 worlds × 12 lies = **384 differences** in this edition — the
 32-world atlas merged under the fever meter, confetti and S–C grades,
-nearly five times the 80-lie cut. A seeded detail layer then doubles the painted
+nearly five times the 80-lie cut, now doubled again in play surface:
+Versus 2P hotseat, Daily/Endless Forge remixes and a trophy shelf on
+top of the campaign. A seeded detail layer then doubles the painted
 density again — ~110 grass tufts, flower dots, pebbles, bush
 silhouettes and cloud puffs per world, pixel-identical on both
 panels — and every actor is painted 12% bolder around its own centre,
