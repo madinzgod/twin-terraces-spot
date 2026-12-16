@@ -38,7 +38,12 @@ painters — no image files, no network, no build step.
 8 worlds × 10 lies = **80 differences** in this edition — double the
 40 of the first cut, with four brand-new painted backgrounds (market
 awnings and bunting, glacier peaks, oasis dunes and pool, harbor dock
-and sunrise glitter). The right panel is never a second image: it is
+and sunrise glitter). A seeded detail layer then doubles the painted
+density again — ~110 grass tufts, flower dots, pebbles, bush
+silhouettes and cloud puffs per world, pixel-identical on both
+panels — and every actor is painted 12% bolder around its own centre,
+so the pictures read rich at a glance and every marker still lands
+exactly on its lie. The right panel is never a second image: it is
 the same painting re-run with ten mutations applied, so every
 difference is fair, findable, and exactly where its marker lands.
 
