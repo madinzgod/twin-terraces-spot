@@ -2,6 +2,8 @@
 // a 2x magnifier loupe that follows the mouse over either panel, and a
 // living ambient layer (drifting birds, shimmering light) painted
 // identically on both panels so it can never fake a difference.
+// v6 merge: the 32-world / 384-lie atlas (scenes-expansion registers
+// worlds 17-32) under the fever meter, confetti and S-C grades.
 
 import { SCENES, paintScene, diffMarker, PANEL_W, PANEL_H } from './scenes-daylight.js';
 import * as sfx from './audio-synth.js';
@@ -46,7 +48,7 @@ export class TwinTerracesGame {
     this.hintUntil = 0;
     this.flash = null;
     this.crosshair = { x: PANEL_W / 2, y: PANEL_H / 2, show: false };
-    this.message = `${this.scene.place}. Ten lies are hiding — find them all.`;
+    this.message = `${this.scene.place}. ${this.scene.diffs.length} lies are hiding — find them all, ignite the fever.`;
     this.renderAll();
   }
 

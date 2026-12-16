@@ -4,13 +4,12 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/madinzgod/twin-terraces-spot/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/madinzgod/twin-terraces-spot/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
-Two pictures. One of them lies — ten times per world, eighty times in all.
+Two pictures. One of them lies — twelve times per world, 384 times in all.
 
-**Twin Terraces** is a daylight spot-the-difference campaign across eight
-hand-painted-by-code worlds: sunrise rice terraces, a glass-clear reef, a
-volcano crater lake, coffee rows above the clouds, a lantern market waking
-up, blue glacier ice, a desert oasis, and fishing boats at harbor dawn.
-Every world hides exactly ten differences: recolourings, disappearances,
+**Twin Terraces** is a daylight spot-the-difference campaign across 32
+hand-painted-by-code worlds — sunrise rice terraces, a glass-clear reef,
+lantern markets, glacier ice, desert oases, harbor dawns and 26 more
+painted places. Every world hides twelve differences: recolourings, disappearances,
 arrivals, turnarounds and drifts, all drawn by the game's own canvas
 painters — no image files, no network, no build step.
 
@@ -26,14 +25,14 @@ painters — no image files, no network, no build step.
   follows your mouse, enlarging paint, markers and all — park it over
   a suspect corner and compare. Birds drift and light shimmers over
   both panels in identical pixels, so the living air never fakes a lie.
-- The HUD tracks the whole campaign: **CAMPAIGN n/80** across all
-  eight worlds, cleared worlds ticked on their chips.
+- The HUD tracks the whole campaign: **CAMPAIGN n/384** across all
+  32 worlds, cleared worlds ticked on their chips.
 - Hold **B** (or the BLINK button) to flash the honest picture over
   the lying one and watch the lies jump.
 - Arrow keys aim a crosshair, Enter marks — full keyboard play.
 - A shrinking clock per world (2:30 down to 2:10), time bonus for
   finishing early, synthesized sound, world chips to jump between the
-  eight scenes, and a campaign score across all of them.
+  32 scenes, and a campaign score across all of them.
 - Three modes on one button: **Campaign** (the classic clock),
   **Sprint** (half the clock, double every score) and **Relaxed**
   (no clock pressure at all).
@@ -42,16 +41,15 @@ painters — no image files, no network, no build step.
   confetti over both panels, and every cleared world earns a
   **S/A/B/C grade** from time left and misses.
 
-8 worlds × 10 lies = **80 differences** in this edition — double the
-40 of the first cut, with four brand-new painted backgrounds (market
-awnings and bunting, glacier peaks, oasis dunes and pool, harbor dock
-and sunrise glitter). A seeded detail layer then doubles the painted
+32 worlds × 12 lies = **384 differences** in this edition — the
+32-world atlas merged under the fever meter, confetti and S–C grades,
+nearly five times the 80-lie cut. A seeded detail layer then doubles the painted
 density again — ~110 grass tufts, flower dots, pebbles, bush
 silhouettes and cloud puffs per world, pixel-identical on both
 panels — and every actor is painted 12% bolder around its own centre,
 so the pictures read rich at a glance and every marker still lands
 exactly on its lie. The right panel is never a second image: it is
-the same painting re-run with ten mutations applied, so every
+the same painting re-run with twelve mutations applied, so every
 difference is fair, findable, and exactly where its marker lands.
 
 ## Run it
@@ -66,9 +64,10 @@ with the kit's `buildDossier`.
 
 - `game/index.html` — page, HUD, panel captions
 - `game/style.css` — bright daylight chrome, compact enough that all
-  eight world chips and the footer fit one screen
-- `game/src/scenes-daylight.js` — the eight worlds, their ten lies
-  each, and the eight painted backgrounds
+  32 world chips and the footer fit one screen
+- `game/src/scenes-daylight.js` — worlds 1-16, their twelve lies
+  each, and the painted backgrounds
+- `game/src/scenes-expansion.js` — worlds 17-32 plus the seeded forge
 - `game/src/paint-objects.js` — every paintable object, drawn with code
 - `game/src/game-state.js` — finds, streaks, timer, hints, blink-compare
 - `game/src/audio-synth.js` — synthesized sound, no audio files

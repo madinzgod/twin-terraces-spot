@@ -113,7 +113,8 @@ button:hover { background: #fff3d6; }
 button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(23, 48, 31, 0.85); }
 #hint-btn { background: #ffd166; }
 #blink-btn { background: #a8dadc; }
-.world-chip { font-size: 14px; padding: 5px 12px; }
+#world-strip { gap: 4px; max-width: 1180px; margin-left: auto; margin-right: auto; }
+.world-chip { font-size: 11px; padding: 3px 8px; border-width: 2px; box-shadow: 0 2px 0 rgba(23, 48, 31, 0.85); }
 .world-chip.active { background: #14532d; color: #fff; }
 .world-chip.cleared { border-color: #06a37a; background: #d9f7ec; }
 .world-chip.active.cleared { background: #14532d; }

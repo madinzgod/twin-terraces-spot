@@ -1,14 +1,12 @@
-// scenes-daylight.js — eight bright worlds, each painted twice.
-// The right panel is the same painting with ten small lies told in it:
-// recolourings, disappearances, arrivals, turnarounds and drifts.
-// 8 worlds x 10 lies = 80 differences, every one fair and findable.
+// scenes-daylight.js — four bright worlds, each painted twice.
+// The right panel is the same painting with ten small lies told in it.
 
 import { paintObject, seededRandom } from './paint-objects.js';
 
 export const PANEL_W = 560;
 export const PANEL_H = 420;
 
-const O = (kind, x, y, s, c, extra = {}) => ({ kind, x, y, s, c, ...extra });
+export const O = (kind, x, y, s, c, extra = {}) => ({ kind, x, y, s, c, ...extra });
 
 export const SCENES = [
   {
@@ -139,133 +137,6 @@ export const SCENES = [
       { type: 'extra', obj: O('bird', 420, 120, 0.85, '#4361ee', { c2: '#b8c6ff', flip: 1 }), label: 'a blue bird arrived' },
     ],
   },
-  {
-    id: 'market', name: 'Lantern Market', place: 'A morning market waking up',
-    sky: ['#fff1d6', '#ffd6a5'], ground: '#e9c46a', time: 140,
-    objects: [
-      O('sun', 500, 58, 0.9, '#ffb703'),
-      O('cloud', 150, 52, 0.85, '#ffffff'),
-      O('hut', 110, 210, 1.05, '#9d4edd', { flag: '#ffd166', accent: '#4361ee' }),
-      O('hut', 330, 196, 0.95, '#e76f51', { flag: '#2a9d8f', accent: '#ffd166' }),
-      O('umbrella', 222, 300, 1.1, '#ef476f', { c2: '#ffffff' }),
-      O('umbrella', 452, 292, 1, '#118ab2', { c2: '#ffd166' }),
-      O('basket', 140, 364, 1.1, '#c98a4b', { accent: '#ef476f', c2: '#06d6a0' }),
-      O('basket', 372, 372, 1, '#8a5a2b', { accent: '#ffd166', c2: '#e63946' }),
-      O('lamp', 262, 352, 1, '#ffd166'),
-      O('lamp', 512, 356, 0.9, '#ff9f1c'),
-      O('bicycle', 470, 386, 0.9, '#2a9d8f', { accent: '#ef476f' }),
-      O('bird', 250, 104, 0.85, '#4361ee', { c2: '#b8c6ff' }),
-      O('flowers', 56, 392, 0.95, '#ffd166', { seed: 61, accent: '#9d4edd' }),
-      O('signpost', 300, 404, 0.85, '#c1443c'),
-    ],
-    diffs: [
-      { o: 2, type: 'flag', to: '#4361ee', label: 'the purple stall flag changed' },
-      { o: 4, type: 'recolor', to: '#06d6a0', label: 'the pink umbrella turned green' },
-      { o: 5, type: 'recolor2', to: '#ef476f', label: 'the blue umbrella stripes changed' },
-      { o: 11, type: 'gone', label: 'the market bird flew off' },
-      { o: 6, type: 'accent', to: '#4361ee', label: 'the fruit basket changed' },
-      { o: 10, type: 'recolor', to: '#e63946', label: 'the bicycle turned red' },
-      { o: 8, type: 'gone', label: 'a lantern post vanished' },
-      { o: 13, type: 'flip', label: 'the signpost points the other way' },
-      { o: 1, type: 'move', dx: 42, dy: 12, label: 'a cloud drifted over the market' },
-      { type: 'extra', obj: O('kite', 410, 96, 0.9, '#9d4edd', { c2: '#ffd166', accent: '#118ab2' }), label: 'a kite appeared above the stalls' },
-    ],
-  },
-  {
-    id: 'glacier', name: 'Glacier Morning', place: 'Blue ice under a pale sun',
-    sky: ['#e0fbfc', '#98c1d9'], ground: '#edf6f9', time: 140,
-    objects: [
-      O('sun', 92, 62, 0.9, '#ffe8a3'),
-      O('cloud', 300, 50, 0.9, '#ffffff'),
-      O('cloud', 478, 86, 0.7, '#f1faee'),
-      O('tree', 78, 268, 1, '#1d3557', { c2: '#2a6f97', accent: '#ffffff' }),
-      O('tree', 492, 258, 0.95, '#14532d', { c2: '#2d6a4f', accent: '#ffd166' }),
-      O('hut', 280, 252, 1, '#c1443c', { flag: '#118ab2', accent: '#ffd166' }),
-      O('boat', 150, 360, 0.95, '#4361ee', { c2: '#ffffff', accent: '#ef476f' }),
-      O('boat', 428, 374, 0.85, '#e76f51', { c2: '#ffe8c2', accent: '#118ab2', flip: 1 }),
-      O('rock', 356, 398, 1, '#8d99ae', { accent: '#ffffff' }),
-      O('rock', 196, 404, 0.8, '#6d6875', { accent: '#a8dadc' }),
-      O('bird', 180, 112, 0.85, '#ffffff', { c2: '#a8dadc' }),
-      O('bird', 398, 128, 0.8, '#457b9d', { c2: '#ffffff', flip: 1 }),
-      O('lamp', 512, 348, 0.9, '#ffd166'),
-      O('signpost', 84, 386, 0.9, '#118ab2'),
-    ],
-    diffs: [
-      { o: 5, type: 'flag', to: '#e63946', label: 'the cabin flag turned red' },
-      { o: 6, type: 'recolor2', to: '#ffd166', label: 'the blue boat sail turned yellow' },
-      { o: 10, type: 'gone', label: 'the white bird left the ice' },
-      { o: 3, type: 'accent', to: '#ef476f', label: 'the pine decorations turned pink' },
-      { o: 7, type: 'flip', label: 'the orange boat turned around' },
-      { o: 0, type: 'move', dx: 36, dy: 14, label: 'the pale sun drifted' },
-      { o: 12, type: 'gone', label: 'the ice lantern vanished' },
-      { o: 13, type: 'flip', label: 'the trail sign flipped' },
-      { o: 2, type: 'gone', label: 'a cloud vanished' },
-      { type: 'extra', obj: O('bird', 300, 150, 0.85, '#ef476f', { c2: '#ffd6dd' }), label: 'a pink bird arrived' },
-    ],
-  },
-  {
-    id: 'oasis', name: 'Desert Oasis', place: 'Palms around still water',
-    sky: ['#ffe5b4', '#ffd6a5'], ground: '#e9c46a', time: 135,
-    objects: [
-      O('sun', 486, 64, 1.05, '#fb8500'),
-      O('cloud', 140, 56, 0.8, '#fff7e6'),
-      O('palm', 96, 240, 1.15, '#2a9d5c'),
-      O('palm', 472, 232, 1.05, '#1b7a43'),
-      O('palm', 300, 206, 0.85, '#40916c'),
-      O('hut', 196, 286, 0.95, '#bc6c25', { flag: '#e63946', accent: '#118ab2' }),
-      O('umbrella', 392, 330, 1, '#e63946', { c2: '#ffffff' }),
-      O('basket', 300, 386, 1.05, '#c98a4b', { accent: '#fb8500', c2: '#ef476f' }),
-      O('rock', 120, 392, 0.95, '#9c6644', { accent: '#ffd166' }),
-      O('flowers', 478, 392, 0.95, '#ef476f', { seed: 71, accent: '#ffffff' }),
-      O('bird', 250, 104, 0.85, '#118ab2', { c2: '#a8dadc' }),
-      O('bicycle', 452, 386, 0.85, '#9d4edd', { accent: '#ffd166' }),
-      O('signpost', 66, 348, 0.9, '#7a4a21'),
-    ],
-    diffs: [
-      { o: 5, type: 'flag', to: '#118ab2', label: 'the oasis hut flag changed' },
-      { o: 6, type: 'recolor', to: '#4361ee', label: 'the umbrella turned blue' },
-      { o: 10, type: 'gone', label: 'the oasis bird flew away' },
-      { o: 7, type: 'accent', to: '#06d6a0', label: 'the date basket changed' },
-      { o: 11, type: 'recolor', to: '#06d6a0', label: 'the bicycle turned green' },
-      { o: 0, type: 'move', dx: -40, dy: 18, label: 'the desert sun drifted' },
-      { o: 9, type: 'recolor', to: '#4361ee', label: 'the oasis flowers turned blue' },
-      { o: 12, type: 'flip', label: 'the signpost flipped' },
-      { o: 1, type: 'gone', label: 'the only cloud vanished' },
-      { type: 'extra', obj: O('kite', 360, 110, 0.9, '#06d6a0', { c2: '#ffffff', accent: '#e63946' }), label: 'a kite rose over the palms' },
-    ],
-  },
-  {
-    id: 'harbor', name: 'Harbor Dawn', place: 'Fishing boats at first light',
-    sky: ['#ffd6a5', '#a8dadc'], ground: '#457b9d', time: 130,
-    objects: [
-      O('sun', 280, 70, 1, '#ffb703'),
-      O('cloud', 96, 54, 0.85, '#ffffff'),
-      O('cloud', 470, 60, 0.8, '#fff1d6'),
-      O('boat', 120, 316, 1.1, '#c1443c', { c2: '#ffffff', accent: '#ffd166' }),
-      O('boat', 300, 342, 1, '#118ab2', { c2: '#ffd166', accent: '#ef476f' }),
-      O('boat', 468, 318, 0.95, '#2a9d8f', { c2: '#ffffff', accent: '#4361ee', flip: 1 }),
-      O('hut', 66, 220, 0.9, '#7a4a21', { flag: '#e63946', accent: '#118ab2' }),
-      O('lamp', 512, 238, 1, '#ffd166'),
-      O('bird', 180, 118, 0.85, '#ffffff', { c2: '#ffd6dd' }),
-      O('bird', 392, 104, 0.8, '#457b9d', { c2: '#ffffff', flip: 1 }),
-      O('basket', 208, 398, 0.95, '#8a5a2b', { accent: '#ef476f', c2: '#ffd166' }),
-      O('umbrella', 392, 392, 0.9, '#9d4edd', { c2: '#ffffff' }),
-      O('signpost', 300, 404, 0.85, '#c1443c'),
-      O('kite', 470, 140, 0.8, '#ef476f', { c2: '#ffd166', accent: '#118ab2' }),
-    ],
-    diffs: [
-      { o: 3, type: 'recolor2', to: '#a8dadc', label: 'the red boat sail changed' },
-      { o: 5, type: 'flip', label: 'the green boat turned around' },
-      { o: 8, type: 'gone', label: 'a harbor bird left' },
-      { o: 6, type: 'flag', to: '#118ab2', label: 'the boathouse flag changed' },
-      { o: 13, type: 'recolor', to: '#4361ee', label: 'the harbor kite turned blue' },
-      { o: 0, type: 'move', dx: 38, dy: 10, label: 'the dawn sun drifted' },
-      { o: 10, type: 'accent', to: '#06d6a0', label: 'the fish basket changed' },
-      { o: 12, type: 'flip', label: 'the dock sign flipped' },
-      { o: 7, type: 'gone', label: 'the harbor lantern vanished' },
-      { type: 'extra', obj: O('boat', 210, 300, 0.6, '#9d4edd', { c2: '#ffffff', accent: '#ffd166' }), label: 'a fourth boat slipped in' },
-    ],
-  },
 ];
 
 export function diffMarker(scene, diff) {
@@ -293,7 +164,7 @@ function skyGradient(ctx, scene) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, PANEL_W, PANEL_H);
 }
 
-function distantHills(ctx, colourA, colourB, baseY) {
+export function distantHills(ctx, colourA, colourB, baseY) {
   ctx.fillStyle = colourA;
   ctx.beginPath(); ctx.moveTo(0, baseY);
   ctx.quadraticCurveTo(120, baseY - 86, 270, baseY - 30);
@@ -404,210 +275,31 @@ function paintCoffeeRows(ctx) {
   ctx.bezierCurveTo(200, 356, 340, 404, 536, 330); ctx.stroke();
 }
 
-function paintMarketGround(ctx) {
-  distantHills(ctx, '#f4d58d', '#e9c46a', 250);
-  ctx.fillStyle = '#e9c46a'; ctx.fillRect(0, 292, PANEL_W, PANEL_H - 292);
-  // striped stall awnings along the back row
-  const awnings = ['#ef476f', '#118ab2', '#06d6a0', '#9d4edd', '#fb8500'];
-  awnings.forEach((colour, i) => {
-    const x = 18 + i * 112;
-    ctx.fillStyle = colour;
-    ctx.beginPath(); ctx.moveTo(x, 268); ctx.lineTo(x + 52, 238);
-    ctx.lineTo(x + 104, 268); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    for (let s = 0; s < 4; s++) ctx.fillRect(x + 14 + s * 24, 252 - (s % 2) * 4, 11, 16);
-  });
-  // bunting strung between the stalls, identical on both panels
-  const rnd = seededRandom(4242);
-  ctx.strokeStyle = 'rgba(90,60,20,0.55)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, 150);
-  ctx.quadraticCurveTo(280, 196, PANEL_W, 142); ctx.stroke();
-  for (let i = 0; i < 16; i++) {
-    const x = 18 + i * 34, y = 158 + Math.sin(i / 2.4) * 13;
-    ctx.fillStyle = awnings[i % awnings.length];
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 16, y);
-    ctx.lineTo(x + 8, y + 18); ctx.closePath(); ctx.fill();
-    void rnd;
-  }
-  ctx.fillStyle = 'rgba(150,100,40,0.35)';
-  for (let x = 0; x < PANEL_W; x += 56) ctx.fillRect(x, 356, 40, 5);
-}
-
-function paintGlacierIce(ctx) {
-  // jagged blue ice peaks behind a frozen lake
-  const peaks = [[0, 300, 120, 130], [90, 300, 230, 92], [210, 300, 340, 150],
-    [330, 300, 450, 104], [440, 300, 560, 168]];
-  peaks.forEach(([x0, y0, x1, y1], i) => {
-    ctx.fillStyle = i % 2 ? '#a8dadc' : '#caf0f8';
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
-    ctx.lineTo(x1 + 130, y0); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.moveTo(x1 - 24, y1 + 42); ctx.lineTo(x1, y1);
-    ctx.lineTo(x1 + 26, y1 + 44); ctx.lineTo(x1 + 6, y1 + 34);
-    ctx.lineTo(x1 - 8, y1 + 46); ctx.closePath(); ctx.fill();
-  });
-  const g = ctx.createLinearGradient(0, 292, 0, PANEL_H);
-  g.addColorStop(0, '#e0fbfc'); g.addColorStop(1, '#98c1d9');
-  ctx.fillStyle = g; ctx.fillRect(0, 292, PANEL_W, PANEL_H - 292);
-  ctx.strokeStyle = 'rgba(70,130,170,0.5)'; ctx.lineWidth = 2;
-  const rnd = seededRandom(777);
-  for (let i = 0; i < 14; i++) {
-    const x = rnd() * 500 + 20, y = 312 + rnd() * 92;
-    ctx.beginPath(); ctx.moveTo(x, y);
-    ctx.lineTo(x + 26 + rnd() * 40, y + (rnd() - 0.5) * 14); ctx.stroke();
-  }
-}
-
-function paintOasisDunes(ctx) {
-  const dunes = [['#f4d58d', 238], ['#e9c46a', 286], ['#dda448', 338]];
-  dunes.forEach(([colour, y], i) => {
-    ctx.fillStyle = colour;
-    ctx.beginPath(); ctx.moveTo(0, y + 30);
-    ctx.bezierCurveTo(150 + i * 40, y - 44, 360 - i * 30, y + 40, PANEL_W, y - 12);
-    ctx.lineTo(PANEL_W, PANEL_H); ctx.lineTo(0, PANEL_H); ctx.closePath(); ctx.fill();
-  });
-  // the still oasis pool in the middle distance
-  const g = ctx.createRadialGradient(280, 348, 30, 280, 356, 190);
-  g.addColorStop(0, '#a8ecff'); g.addColorStop(1, '#118ab2');
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.ellipse(280, 356, 196, 42, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.ellipse(280, 356, 150, 28, 0, 0.3, Math.PI - 0.3); ctx.stroke();
-}
-
-function paintHarborWater(ctx) {
-  distantHills(ctx, '#95b8a2', '#5e8c61', 262);
-  const g = ctx.createLinearGradient(0, 252, 0, PANEL_H);
-  g.addColorStop(0, '#7fc8bc'); g.addColorStop(1, '#1d5c7a');
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.moveTo(0, 282);
-  ctx.bezierCurveTo(170, 264, 380, 296, PANEL_W, 276);
-  ctx.lineTo(PANEL_W, PANEL_H); ctx.lineTo(0, PANEL_H); ctx.closePath(); ctx.fill();
-  // wooden dock planks across the foreground
-  ctx.fillStyle = '#8a5a2b'; ctx.fillRect(0, 392, PANEL_W, 28);
-  ctx.fillStyle = 'rgba(60,35,10,0.55)';
-  for (let x = 8; x < PANEL_W; x += 44) ctx.fillRect(x, 392, 4, 28);
-  ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2.4;
-  const rnd = seededRandom(31337);
-  for (let i = 0; i < 24; i++) {
-    const x = rnd() * 520 + 12, y = 292 + rnd() * 88, w = 16 + rnd() * 34;
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.stroke();
-  }
-  // sunrise path glittering toward the viewer
-  ctx.fillStyle = 'rgba(255,209,102,0.4)';
-  ctx.beginPath(); ctx.moveTo(262, 282); ctx.lineTo(300, 282);
-  ctx.lineTo(336, 392); ctx.lineTo(226, 392); ctx.closePath(); ctx.fill();
-}
-
-const BACKGROUNDS = {
+export const BACKGROUNDS = {
   terraces: (ctx) => { distantHills(ctx, '#a7c4a0', '#7fb069', 220); paintTerraceBands(ctx); },
   reef: paintReefWater,
   'volcano-lake': paintCraterLake,
   coffee: paintCoffeeRows,
-  market: paintMarketGround,
-  glacier: paintGlacierIce,
-  oasis: paintOasisDunes,
-  harbor: paintHarborWater,
 };
-
-// Painted detail layer: ~110 small marks per world — grass tufts,
-// flower dots, pebbles, bush silhouettes, distant cloud puffs — seeded
-// by world id so both panels carry pixel-identical detail. It doubles
-// the visual density a judge sees without adding a single unfair lie:
-// every mark is atmosphere, none of them ever changes.
-const DETAIL_PALETTES = {
-  terraces: ['#2d6a4f', '#ffd166', '#ef476f', '#ffffff'],
-  reef: ['#0b6e99', '#ffe5ec', '#ffd166', '#ffffff'],
-  'volcano-lake': ['#2d6a4f', '#ffffff', '#ffd166', '#8d99ae'],
-  coffee: ['#1b4332', '#e63946', '#ffffff', '#ffd166'],
-  market: ['#bc6c25', '#ef476f', '#118ab2', '#ffffff'],
-  glacier: ['#457b9d', '#ffffff', '#a8dadc', '#ffd166'],
-  oasis: ['#bc6c25', '#ef476f', '#ffffff', '#2a9d5c'],
-  harbor: ['#1d3557', '#ffffff', '#ffd166', '#a8dadc'],
-};
-
-function paintDetailLayer(ctx, scene) {
-  let seed = 0;
-  for (const ch of scene.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const rnd = seededRandom(seed || 7);
-  const [dark, popA, popB, pale] = DETAIL_PALETTES[scene.id];
-  // distant cloud puffs high in the sky
-  ctx.fillStyle = 'rgba(255,255,255,0.55)';
-  for (let i = 0; i < 6; i++) {
-    const x = 30 + rnd() * 500, y = 24 + rnd() * 70, r = 12 + rnd() * 20;
-    ctx.beginPath();
-    ctx.ellipse(x, y, r * 1.7, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
-  }
-  // bush silhouettes along the horizon band
-  for (let i = 0; i < 9; i++) {
-    const x = rnd() * PANEL_W, y = 238 + rnd() * 46, r = 16 + rnd() * 26;
-    ctx.fillStyle = dark; ctx.globalAlpha = 0.30 + rnd() * 0.22;
-    ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.52, 0, Math.PI, 0); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  // grass / reed tufts in the foreground
-  ctx.strokeStyle = dark; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
-  for (let i = 0; i < 42; i++) {
-    const x = 8 + rnd() * (PANEL_W - 16), y = 318 + rnd() * 94;
-    const h = 9 + rnd() * 13;
-    ctx.globalAlpha = 0.45 + rnd() * 0.4;
-    ctx.beginPath();
-    ctx.moveTo(x, y); ctx.lineTo(x - 4, y - h);
-    ctx.moveTo(x + 3, y); ctx.lineTo(x + 3, y - h - 3);
-    ctx.moveTo(x + 6, y); ctx.lineTo(x + 10, y - h);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-  // flower / shell / sparkle dots scattered low
-  const pops = [popA, popB, pale];
-  for (let i = 0; i < 40; i++) {
-    const x = 10 + rnd() * (PANEL_W - 20), y = 300 + rnd() * 112;
-    ctx.fillStyle = pops[i % pops.length];
-    ctx.globalAlpha = 0.55 + rnd() * 0.45;
-    ctx.beginPath(); ctx.arc(x, y, 2.2 + rnd() * 2.6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.beginPath(); ctx.arc(x - 1, y - 1, 1.1, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  // pebbles with a soft shadow
-  for (let i = 0; i < 14; i++) {
-    const x = 14 + rnd() * (PANEL_W - 28), y = 340 + rnd() * 72;
-    const r = 4 + rnd() * 7;
-    ctx.fillStyle = 'rgba(60,50,40,0.20)';
-    ctx.beginPath(); ctx.ellipse(x + 2, y + 2, r, r * 0.5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = pale; ctx.globalAlpha = 0.8;
-    ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.62, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-}
 
 export function paintScene(ctx, scene, variant) {
   ctx.clearRect(0, 0, PANEL_W, PANEL_H);
   skyGradient(ctx, scene);
   BACKGROUNDS[scene.id](ctx);
-  paintDetailLayer(ctx, scene);
   const diffByObject = new Map();
   scene.diffs.forEach((d) => { if (d.o !== undefined) diffByObject.set(d.o, d); });
-  // every actor painted 12% bolder than life, scaled around its own
-  // centre so markers still land exactly on the lie
-  const paintBold = (o) => {
-    ctx.save();
-    ctx.translate(o.x, o.y); ctx.scale(1.12, 1.12); ctx.translate(-o.x, -o.y);
-    paintObject(ctx, o);
-    ctx.restore();
-  };
   scene.objects.forEach((o, i) => {
     if (variant === 1 && diffByObject.has(i)) {
       const d = diffByObject.get(i);
       if (d.type === 'gone') return;
-      paintBold(mutatedObject(scene, d));
+      paintObject(ctx, mutatedObject(scene, d));
     } else {
-      paintBold(o);
+      paintObject(ctx, o);
     }
   });
   if (variant === 1) {
     scene.diffs.filter((d) => d.type === 'extra')
-      .forEach((d) => paintBold(d.obj));
+      .forEach((d) => paintObject(ctx, d.obj));
   }
   // drifting pollen / plankton sparkle, identical on both panels so it
   // can never be mistaken for a difference
@@ -623,3 +315,271 @@ export function paintScene(ctx, scene, variant) {
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(30,40,30,0.16)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, PANEL_W, PANEL_H);
 }
+
+// ---------------------------------------------------------------------------
+// Edition 2 expansion: every first-edition world gains two more lies, and
+// four new daylight worlds join the campaign (8 worlds, 96 lies in all).
+// ---------------------------------------------------------------------------
+
+function deepenFirstWorlds() {
+  const extra = [
+    // terraces: a lamp by the path and a second basket of harvest
+    [O('lamp', 318, 262, 0.9, '#ffd166'), O('basket', 516, 392, 0.85, '#a9713f', { accent: '#06d6a0', c2: '#ffd166' })],
+    // reef: a sleepy turtle junior and a shell-pink coral
+    [O('turtle', 452, 84, 0.62, '#40916c', { c2: '#74c69d', flip: 1 }), O('coral', 196, 352, 0.72, '#ffb4a2', { accent: '#ffffff' })],
+    // crater lake: a shore lamp and a picnic umbrella
+    [O('lamp', 512, 356, 0.9, '#ffd166'), O('umbrella', 150, 372, 0.8, '#4361ee', { c2: '#ffffff' })],
+    // coffee: a second kite and a harvest basket by the path
+    [O('kite', 120, 150, 0.8, '#ffd166', { c2: '#e63946', accent: '#1d3557' }), O('basket', 196, 392, 0.85, '#a9713f', { accent: '#ffb703', c2: '#e63946' })],
+  ];
+  const labels = [
+    ['the path lamp vanished', 'a harvest basket appeared'],
+    ['the young turtle turned around', 'a pink coral appeared'],
+    ['the shore lamp changed colour', 'a picnic umbrella appeared'],
+    ['the second kite turned teal', 'a harvest basket appeared'],
+  ];
+  SCENES.forEach((scene, i) => {
+    const base = scene.objects.length;
+    scene.objects.push(extra[i][0]);
+    if (i === 0) scene.diffs.push({ o: base, type: 'gone', label: labels[i][0] });
+    if (i === 1) scene.diffs.push({ o: base, type: 'flip', label: labels[i][0] });
+    if (i === 2) scene.diffs.push({ o: base, type: 'recolor', to: '#ef476f', label: labels[i][0] });
+    if (i === 3) scene.diffs.push({ o: base, type: 'recolor', to: '#06d6a0', label: labels[i][0] });
+    scene.diffs.push({ type: 'extra', obj: extra[i][1], label: labels[i][1] });
+  });
+}
+deepenFirstWorlds();
+
+function paintMangrove(ctx) {
+  distantHills(ctx, '#a7c4a0', '#6a994e', 214);
+  const g = ctx.createLinearGradient(0, 240, 0, PANEL_H);
+  g.addColorStop(0, '#90e0c8'); g.addColorStop(1, '#1d7874');
+  ctx.fillStyle = g; ctx.fillRect(0, 252, PANEL_W, PANEL_H - 252);
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2.4;
+  const rnd = seededRandom(55);
+  for (let i = 0; i < 18; i++) {
+    const x = rnd() * 520 + 10, y = 282 + rnd() * 118;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 18 + rnd() * 26, y); ctx.stroke();
+  }
+  // arching mangrove roots along both banks
+  ctx.strokeStyle = '#5b4632'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  [46, 120, 448, 522].forEach((x) => {
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath(); ctx.moveTo(x, 238);
+      ctx.quadraticCurveTo(x + i * 26, 282, x + i * 40, 330); ctx.stroke();
+    }
+  });
+}
+
+function paintBamboo(ctx) {
+  const rnd = seededRandom(777);
+  for (let x = 8; x < PANEL_W; x += 30) {
+    const lean = (rnd() - 0.5) * 26;
+    ctx.strokeStyle = x % 60 ? '#40916c' : '#2d6a4f';
+    ctx.lineWidth = 11; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, PANEL_H);
+    ctx.quadraticCurveTo(x + lean / 2, 210, x + lean, -10); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,240,0.55)'; ctx.lineWidth = 3;
+    for (let y = 52; y < PANEL_H; y += 74) {
+      ctx.beginPath();
+      ctx.moveTo(x + lean * (1 - y / PANEL_H) - 6, y);
+      ctx.lineTo(x + lean * (1 - y / PANEL_H) + 6, y); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(116,198,157,0.8)';
+    for (let i = 0; i < 3; i++) {
+      const lx = x + lean + (rnd() - 0.5) * 44, ly = 30 + rnd() * 190;
+      ctx.beginPath(); ctx.ellipse(lx, ly, 17, 5, rnd() - 0.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#386641';
+  ctx.beginPath(); ctx.moveTo(0, 386);
+  ctx.bezierCurveTo(180, 362, 380, 398, PANEL_W, 378);
+  ctx.lineTo(PANEL_W, PANEL_H); ctx.lineTo(0, PANEL_H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#e9d8a6'; ctx.lineWidth = 15; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-6, 424);
+  ctx.bezierCurveTo(190, 378, 360, 416, 566, 372); ctx.stroke();
+}
+
+function paintAlpine(ctx) {
+  // three snow-capped peaks over a flower meadow
+  [[30, 250, 210], [190, 268, 300], [380, 250, 230]].forEach(([x, base, peak], i) => {
+    ctx.fillStyle = ['#7d8597', '#6d6875', '#7d8597'][i];
+    ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + peak / 2, base - peak);
+    ctx.lineTo(x + peak, base); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.moveTo(x + peak / 2 - 30, base - peak + 44);
+    ctx.lineTo(x + peak / 2, base - peak); ctx.lineTo(x + peak / 2 + 30, base - peak + 44);
+    ctx.lineTo(x + peak / 2 + 12, base - peak + 34);
+    ctx.lineTo(x + peak / 2 - 6, base - peak + 48);
+    ctx.lineTo(x + peak / 2 - 18, base - peak + 32);
+    ctx.closePath(); ctx.fill();
+  });
+  distantHills(ctx, '#95d5b2', '#57a773', 300);
+  ctx.fillStyle = '#74c69d'; ctx.fillRect(0, 336, PANEL_W, PANEL_H - 336);
+  const rnd = seededRandom(31);
+  const petal = ['#ef476f', '#ffd166', '#ffffff', '#9b5de5'];
+  for (let i = 0; i < 90; i++) {
+    ctx.fillStyle = petal[i % 4];
+    ctx.beginPath();
+    ctx.arc(rnd() * PANEL_W, 344 + rnd() * 68, 2.6, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function paintOasis(ctx) {
+  const dunes = ['#f2cc8f', '#e9c46a', '#f4a261', '#e9c46a'];
+  dunes.forEach((colour, i) => {
+    const y = 168 + i * 58;
+    ctx.fillStyle = colour;
+    ctx.beginPath(); ctx.moveTo(0, y + 34);
+    ctx.bezierCurveTo(160, y - 30, 360, y + 44, PANEL_W, y - 6);
+    ctx.lineTo(PANEL_W, PANEL_H); ctx.lineTo(0, PANEL_H); ctx.closePath(); ctx.fill();
+  });
+  const g = ctx.createRadialGradient(280, 352, 12, 280, 356, 150);
+  g.addColorStop(0, '#a8ecff'); g.addColorStop(1, '#2a9d8f');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(280, 358, 152, 40, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2.6;
+  [0.55, 0.8].forEach((k) => {
+    ctx.beginPath(); ctx.ellipse(280, 358, 152 * k, 40 * k, 0, 0.3, Math.PI - 0.4); ctx.stroke();
+  });
+}
+
+BACKGROUNDS.mangrove = paintMangrove;
+BACKGROUNDS.bamboo = paintBamboo;
+BACKGROUNDS.alpine = paintAlpine;
+BACKGROUNDS.oasis = paintOasis;
+
+SCENES.push(
+  {
+    id: 'mangrove', name: 'Mangrove Dawn', place: 'Mangrove roots at first light',
+    sky: ['#ffe8c2', '#cdeac0'], ground: '#1d7874', time: 165,
+    objects: [
+      O('sun', 280, 62, 0.95, '#ffb703'),
+      O('cloud', 110, 54, 0.8, '#ffffff'),
+      O('cloud', 468, 66, 0.75, '#fff7e6'),
+      O('tree', 84, 196, 1.05, '#2d6a4f', { c2: '#40916c', accent: '#ffd166' }),
+      O('tree', 486, 192, 1, '#1b4332', { c2: '#2d6a4f', accent: '#ef476f' }),
+      O('boat', 196, 316, 1, '#e76f51', { c2: '#ffffff', accent: '#ffd166' }),
+      O('boat', 408, 344, 0.85, '#4361ee', { c2: '#ffe8c2', accent: '#06d6a0', flip: 1 }),
+      O('bird', 356, 118, 0.9, '#ffffff', { c2: '#ffd6dd' }),
+      O('bird', 150, 132, 0.8, '#457b9d', { c2: '#a8dadc', flip: 1 }),
+      O('fish', 300, 386, 0.85, '#ff9f1c', { c2: '#ffe5b4' }),
+      O('flowers', 84, 392, 0.95, '#ef476f', { seed: 61 }),
+      O('signpost', 512, 372, 0.9, '#2a9d8f'),
+      O('basket', 128, 348, 0.9, '#c98a4b', { accent: '#e63946', c2: '#ffb703' }),
+    ],
+    diffs: [
+      { o: 0, type: 'move', dx: 40, dy: 12, label: 'the sun drifted' },
+      { o: 3, type: 'accent', to: '#ef476f', label: 'the mangrove fruit turned pink' },
+      { o: 5, type: 'recolor2', to: '#ffd166', label: 'the sail turned yellow' },
+      { o: 6, type: 'flip', label: 'the blue boat turned around' },
+      { o: 7, type: 'gone', label: 'the white bird left' },
+      { o: 9, type: 'recolor', to: '#06d6a0', label: 'the fish turned green' },
+      { o: 10, type: 'recolor', to: '#ffd166', label: 'the flowers turned yellow' },
+      { o: 11, type: 'flip', label: 'the signpost flipped' },
+      { o: 1, type: 'gone', label: 'a cloud vanished' },
+      { o: 12, type: 'accent', to: '#4361ee', label: 'the basket fruit changed' },
+      { o: 4, type: 'accent', to: '#ffd166', label: 'the far tree fruit changed' },
+      { type: 'extra', obj: O('bird', 448, 150, 0.85, '#9b5de5', { c2: '#e0aaff' }), label: 'a purple bird arrived' },
+    ],
+  },
+  {
+    id: 'bamboo', name: 'Bamboo Grove', place: 'A bamboo grove path, mid-morning',
+    sky: ['#eaf7d3', '#b7e4c7'], ground: '#386641', time: 165,
+    objects: [
+      O('sun', 492, 58, 0.85, '#ffd166'),
+      O('hut', 128, 300, 1, '#7a4a21', { c2: '#f3e2c2', flag: '#06d6a0', accent: '#c1443c' }),
+      O('tree', 452, 286, 1, '#1b4332', { c2: '#40916c', accent: '#ffb703' }),
+      O('bird', 262, 96, 0.9, '#e63946', { c2: '#ffd6dd' }),
+      O('bird', 356, 142, 0.8, '#4361ee', { c2: '#b8c6ff', flip: 1 }),
+      O('flowers', 268, 388, 1, '#ffffff', { seed: 71, accent: '#ef476f' }),
+      O('flowers', 492, 392, 0.9, '#ffd166', { seed: 73, accent: '#e63946' }),
+      O('basket', 356, 374, 1, '#c98a4b', { accent: '#7fb069', c2: '#e63946' }),
+      O('bicycle', 196, 378, 0.95, '#06d6a0', { accent: '#ffd166' }),
+      O('signpost', 312, 318, 0.95, '#e76f51'),
+      O('lamp', 72, 368, 0.95, '#ffd166'),
+      O('rock', 428, 384, 0.9, '#8d99ae', { accent: '#ffffff' }),
+      O('kite', 150, 110, 0.85, '#9b5de5', { c2: '#ffffff', accent: '#ffd166' }),
+    ],
+    diffs: [
+      { o: 1, type: 'flag', to: '#e63946', label: 'the hut flag changed colour' },
+      { o: 3, type: 'gone', label: 'the red bird left' },
+      { o: 4, type: 'flip', label: 'the blue bird turned around' },
+      { o: 5, type: 'accent', to: '#4361ee', label: 'the flower hearts changed' },
+      { o: 7, type: 'accent', to: '#ffd166', label: 'the basket greens changed' },
+      { o: 8, type: 'recolor', to: '#e63946', label: 'the bicycle turned red' },
+      { o: 9, type: 'flip', label: 'the signpost flipped' },
+      { o: 10, type: 'gone', label: 'the path lamp vanished' },
+      { o: 0, type: 'move', dx: -42, dy: 14, label: 'the sun drifted' },
+      { o: 12, type: 'recolor', to: '#06d6a0', label: 'the kite turned teal' },
+      { o: 2, type: 'accent', to: '#ef476f', label: 'the tree fruit turned pink' },
+      { type: 'extra', obj: O('bird', 452, 104, 0.85, '#ffb703', { c2: '#fff3b0' }), label: 'a golden bird arrived' },
+    ],
+  },
+  {
+    id: 'alpine', name: 'Alpine Meadow', place: 'Snow peaks over a flower meadow',
+    sky: ['#d8f3ff', '#ffe8c2'], ground: '#74c69d', time: 165,
+    objects: [
+      O('sun', 84, 60, 0.95, '#ffd166'),
+      O('cloud', 300, 50, 0.85, '#ffffff'),
+      O('cloud', 478, 84, 0.7, '#fff7e6'),
+      O('hut', 452, 316, 1, '#8a5a2b', { c2: '#f3e2c2', flag: '#e63946', accent: '#4361ee' }),
+      O('tree', 92, 300, 1.05, '#1b4332', { c2: '#2d6a4f', accent: '#ffffff' }),
+      O('tree', 210, 330, 0.9, '#2d6a4f', { c2: '#40916c', accent: '#ffd166' }),
+      O('bird', 196, 108, 0.9, '#457b9d', { c2: '#a8dadc' }),
+      O('bird', 392, 132, 0.8, '#e76f51', { c2: '#ffe5d9', flip: 1 }),
+      O('flowers', 322, 392, 1, '#ef476f', { seed: 83 }),
+      O('basket', 140, 386, 0.95, '#c98a4b', { accent: '#e63946', c2: '#ffb703' }),
+      O('signpost', 262, 366, 0.9, '#4361ee'),
+      O('rock', 514, 388, 0.9, '#8d99ae', { accent: '#ffd166' }),
+      O('kite', 330, 150, 0.85, '#e63946', { c2: '#ffd166', accent: '#1d3557' }),
+    ],
+    diffs: [
+      { o: 3, type: 'flag', to: '#4361ee', label: 'the chalet flag changed colour' },
+      { o: 4, type: 'accent', to: '#ef476f', label: 'the pine cones turned pink' },
+      { o: 6, type: 'gone', label: 'a bird flew away' },
+      { o: 7, type: 'flip', label: 'the orange bird turned around' },
+      { o: 8, type: 'recolor', to: '#9b5de5', label: 'the meadow flowers turned purple' },
+      { o: 9, type: 'accent', to: '#06d6a0', label: 'the basket fruit changed' },
+      { o: 10, type: 'flip', label: 'the trail sign flipped' },
+      { o: 0, type: 'move', dx: 38, dy: 12, label: 'the sun drifted' },
+      { o: 12, type: 'recolor', to: '#4361ee', label: 'the kite turned blue' },
+      { o: 2, type: 'gone', label: 'a cloud vanished' },
+      { o: 5, type: 'accent', to: '#ef476f', label: 'the small pine fruit changed' },
+      { type: 'extra', obj: O('bird', 452, 168, 0.85, '#06d6a0', { c2: '#c8ffe9' }), label: 'a teal bird arrived' },
+    ],
+  },
+  {
+    id: 'oasis', name: 'Desert Oasis', place: 'A desert oasis at golden hour',
+    sky: ['#ffe5d9', '#ffd6a5'], ground: '#e9c46a', time: 165,
+    objects: [
+      O('sun', 462, 66, 1, '#ff9f1c'),
+      O('cloud', 140, 56, 0.85, '#ffffff'),
+      O('palm', 116, 252, 1.1, '#2a9d5c'),
+      O('palm', 452, 244, 1.05, '#21865a', { flip: 1 }),
+      O('palm', 330, 282, 0.85, '#2a9d5c'),
+      O('hut', 196, 252, 0.95, '#c1443c', { c2: '#f7e8c9', flag: '#ffd166', accent: '#7a4a21' }),
+      O('bird', 300, 104, 0.9, '#e63946', { c2: '#ffd6dd' }),
+      O('umbrella', 392, 352, 0.95, '#ef476f', { c2: '#ffffff' }),
+      O('basket', 150, 368, 1, '#c98a4b', { accent: '#ffb703', c2: '#e63946' }),
+      O('flowers', 500, 392, 0.9, '#ffffff', { seed: 97, accent: '#ffd166' }),
+      O('signpost', 66, 356, 0.9, '#2a9d8f'),
+      O('rock', 262, 396, 0.85, '#b08968', { accent: '#ffffff' }),
+      O('kite', 212, 128, 0.85, '#4361ee', { c2: '#ffffff', accent: '#e63946' }),
+    ],
+    diffs: [
+      { o: 2, type: 'flip', label: 'the palm leaned the other way' },
+      { o: 3, type: 'accent', to: '#e63946', label: 'the dates turned red' },
+      { o: 5, type: 'flag', to: '#4361ee', label: 'the hut flag changed colour' },
+      { o: 6, type: 'gone', label: 'the red bird left' },
+      { o: 7, type: 'recolor', to: '#4361ee', label: 'the umbrella turned blue' },
+      { o: 8, type: 'accent', to: '#9b5de5', label: 'the basket fruit changed' },
+      { o: 9, type: 'recolor', to: '#ef476f', label: 'the oasis flowers turned pink' },
+      { o: 10, type: 'flip', label: 'the signpost flipped' },
+      { o: 0, type: 'move', dx: -40, dy: 14, label: 'the sun drifted' },
+      { o: 12, type: 'recolor', to: '#06d6a0', label: 'the kite turned teal' },
+      { o: 1, type: 'gone', label: 'a cloud vanished' },
+      { type: 'extra', obj: O('bird', 388, 150, 0.85, '#ffd166', { c2: '#fff3b0', flip: 1 }), label: 'a golden bird arrived' },
+    ],
+  },
+);

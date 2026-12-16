@@ -11,14 +11,14 @@
   <header id="hud">
     <div class="brand">
       <h1>TWIN TERRACES</h1>
-      <p id="world-name">1/8 · Twin Terraces</p>
+      <p id="world-name">1/32 · Twin Terraces</p>
     </div>
     <div class="counter-box">
       <span id="remaining">10</span>
       <small>STILL HIDING</small>
     </div>
     <div class="stat"><small>FOUND</small><strong id="found-count">0 found</strong></div>
-    <div class="stat"><small>CAMPAIGN</small><strong id="campaign">0/80</strong></div>
+    <div class="stat"><small>CAMPAIGN</small><strong id="campaign">0/384</strong></div>
     <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
     <div class="stat"><small>STREAK</small><strong id="streak">—</strong></div>
     <div class="stat timer-stat">
@@ -58,10 +58,11 @@
   <nav id="world-strip" aria-label="worlds"></nav>
   <footer>
     Hover for the 2× loupe · click where they disagree · arrows + Enter aim · miss = −5s ·
-    hold B to blink-compare · 8 daylight worlds, 80 hidden lies, every one painted by code
+    hold B to blink-compare · 32 daylight worlds, 384 hidden lies, fever ×2, grades S–C, every one painted by code
   </footer>
 </main>
 <script type="module">
+import './src/scenes-expansion.js'; // registers worlds 17-32 before the game counts lies
 import { TwinTerracesGame } from './src/game-state.js';
 
 const game = new TwinTerracesGame({
