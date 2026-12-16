@@ -1,0 +1,39 @@
+// Twin Terraces hand-in: copy game/ and screenshots/ to the output
+// directory and write the dossier the judge reads, byte for byte
+// deterministic across runs.
+
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildDossier } from './vendor/makefun-game.ts';
+
+const repoRoot = dirname(fileURLToPath(import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+
+function copyEntryTree(name: string): void {
+  cpSync(join(repoRoot, name), join(outputDir, name), {
+    recursive: true,
+    dereference: false,
+    force: true,
+  });
+}
+
+function writeJudgeDossier(): void {
+  const dossier = buildDossier(outputDir, {
+    text_max_bytes: 163840,
+    screenshots: { max: 4, max_bytes: 262144 },
+    game_max_files: 993,
+    game_max_bytes: 50331648,
+  });
+  writeFileSync(join(outputDir, 'dossier.json'), dossier);
+}
+
+function handInTwinTerraces(): void {
+  mkdirSync(outputDir, { recursive: true });
+  copyEntryTree('game');
+  copyEntryTree('screenshots');
+  writeJudgeDossier();
+  console.log(`Twin Terraces handed in to ${outputDir}: game/, screenshots/, dossier.json`);
+}
+
+handInTwinTerraces();

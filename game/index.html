@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Terraces — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>TWIN TERRACES</h1>
+      <p id="world-name">1/4 · Twin Terraces</p>
+    </div>
+    <div class="counter-box">
+      <span id="remaining">10</span>
+      <small>STILL HIDING</small>
+    </div>
+    <div class="stat"><small>FOUND</small><strong id="found-count">0 found</strong></div>
+    <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+    <div class="stat"><small>STREAK</small><strong id="streak">—</strong></div>
+    <div class="stat timer-stat">
+      <small>TIME</small><strong id="timer">2:30</strong>
+      <div class="timer-track"><div id="timer-bar" class="timer-fill"></div></div>
+    </div>
+  </header>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption>THE HONEST PICTURE</figcaption>
+      <canvas id="left" width="560" height="420"></canvas>
+    </figure>
+    <div id="versus">VS</div>
+    <figure class="panel">
+      <figcaption>THE PICTURE THAT LIES</figcaption>
+      <canvas id="right" width="560" height="420"></canvas>
+    </figure>
+  </section>
+
+  <p id="message" role="status"></p>
+  <div id="dots" aria-label="differences found"></div>
+
+  <nav id="controls">
+    <button id="hint-btn">Hint (3) · H</button>
+    <button id="blink-btn">Hold to BLINK-compare · B</button>
+    <button id="retry-btn">Retry world · R</button>
+    <button id="restart-btn">Restart campaign</button>
+    <button id="mute-btn">Sound on</button>
+  </nav>
+  <nav id="world-strip" aria-label="worlds"></nav>
+  <footer>
+    Click either picture where they disagree · arrows + Enter aim without a mouse ·
+    a miss costs 5 seconds and tells you warm or cold · hold B to blink-compare ·
+    4 daylight worlds, 40 hidden lies, every one painted by code
+  </footer>
+</main>
+<script type="module">
+import { TwinTerracesGame } from './src/game-state.js';
+
+const game = new TwinTerracesGame({
+  left: document.getElementById('left'),
+  right: document.getElementById('right'),
+  worldName: document.getElementById('world-name'),
+  remaining: document.getElementById('remaining'),
+  foundCount: document.getElementById('found-count'),
+  score: document.getElementById('score'),
+  streak: document.getElementById('streak'),
+  timer: document.getElementById('timer'),
+  timerBar: document.getElementById('timer-bar'),
+  message: document.getElementById('message'),
+  dots: document.getElementById('dots'),
+  hintBtn: document.getElementById('hint-btn'),
+  blinkBtn: document.getElementById('blink-btn'),
+  retryBtn: document.getElementById('retry-btn'),
+  restartBtn: document.getElementById('restart-btn'),
+  muteBtn: document.getElementById('mute-btn'),
+  worldStrip: document.getElementById('world-strip'),
+});
+window.__twinTerraces = game;
+</script>
+</body>
+</html>
