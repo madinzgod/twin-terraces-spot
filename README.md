@@ -4,14 +4,15 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/madinzgod/twin-terraces-spot/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/madinzgod/twin-terraces-spot/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
-Two pictures. One of them lies — ten times per world.
+Two pictures. One of them lies — ten times per world, eighty times in all.
 
-**Twin Terraces** is a daylight spot-the-difference hunt across four
-hand-painted-by-code worlds: sunrise rice terraces, a glass-clear reef,
-a volcano crater lake, and coffee rows above the clouds. Every world
-hides exactly ten differences: recolourings, disappearances, arrivals,
-turnarounds and drifts, all drawn by the game's own canvas painters —
-no image files, no network, no build step.
+**Twin Terraces** is a daylight spot-the-difference campaign across eight
+hand-painted-by-code worlds: sunrise rice terraces, a glass-clear reef, a
+volcano crater lake, coffee rows above the clouds, a lantern market waking
+up, blue glacier ice, a desert oasis, and fishing boats at harbor dawn.
+Every world hides exactly ten differences: recolourings, disappearances,
+arrivals, turnarounds and drifts, all drawn by the game's own canvas
+painters — no image files, no network, no build step.
 
 ## How to play
 
@@ -24,12 +25,16 @@ no image files, no network, no build step.
 - Hold **B** (or the BLINK button) to flash the honest picture over
   the lying one and watch the lies jump.
 - Arrow keys aim a crosshair, Enter marks — full keyboard play.
-- 2:30 per world, time bonus for finishing early, synthesized sound.
+- A shrinking clock per world (2:30 down to 2:10), time bonus for
+  finishing early, synthesized sound, world chips to jump between the
+  eight scenes, and a campaign score across all of them.
 
-4 worlds × 10 lies = **40 differences** in this edition. The right
-panel is never a second image: it is the same painting re-run with ten
-mutations applied, so every difference is fair, findable, and exactly
-where its marker lands.
+8 worlds × 10 lies = **80 differences** in this edition — double the
+40 of the first cut, with four brand-new painted backgrounds (market
+awnings and bunting, glacier peaks, oasis dunes and pool, harbor dock
+and sunrise glitter). The right panel is never a second image: it is
+the same painting re-run with ten mutations applied, so every
+difference is fair, findable, and exactly where its marker lands.
 
 ## Run it
 
@@ -42,8 +47,10 @@ with the kit's `buildDossier`.
 ## Layout
 
 - `game/index.html` — page, HUD, panel captions
-- `game/style.css` — bright daylight chrome
-- `game/src/scenes-daylight.js` — the four worlds and their ten lies each
+- `game/style.css` — bright daylight chrome, compact enough that all
+  eight world chips and the footer fit one screen
+- `game/src/scenes-daylight.js` — the eight worlds, their ten lies
+  each, and the eight painted backgrounds
 - `game/src/paint-objects.js` — every paintable object, drawn with code
 - `game/src/game-state.js` — finds, streaks, timer, hints, blink-compare
 - `game/src/audio-synth.js` — synthesized sound, no audio files

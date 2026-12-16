@@ -1,5 +1,7 @@
-// scenes-daylight.js — four bright worlds, each painted twice.
-// The right panel is the same painting with ten small lies told in it.
+// scenes-daylight.js — eight bright worlds, each painted twice.
+// The right panel is the same painting with ten small lies told in it:
+// recolourings, disappearances, arrivals, turnarounds and drifts.
+// 8 worlds x 10 lies = 80 differences, every one fair and findable.
 
 import { paintObject, seededRandom } from './paint-objects.js';
 
@@ -135,6 +137,133 @@ export const SCENES = [
       { o: 8, type: 'accent', to: '#9b5de5', label: 'the basket fruit changed' },
       { o: 13, type: 'gone', label: 'the garden lamp vanished' },
       { type: 'extra', obj: O('bird', 420, 120, 0.85, '#4361ee', { c2: '#b8c6ff', flip: 1 }), label: 'a blue bird arrived' },
+    ],
+  },
+  {
+    id: 'market', name: 'Lantern Market', place: 'A morning market waking up',
+    sky: ['#fff1d6', '#ffd6a5'], ground: '#e9c46a', time: 140,
+    objects: [
+      O('sun', 500, 58, 0.9, '#ffb703'),
+      O('cloud', 150, 52, 0.85, '#ffffff'),
+      O('hut', 110, 210, 1.05, '#9d4edd', { flag: '#ffd166', accent: '#4361ee' }),
+      O('hut', 330, 196, 0.95, '#e76f51', { flag: '#2a9d8f', accent: '#ffd166' }),
+      O('umbrella', 222, 300, 1.1, '#ef476f', { c2: '#ffffff' }),
+      O('umbrella', 452, 292, 1, '#118ab2', { c2: '#ffd166' }),
+      O('basket', 140, 364, 1.1, '#c98a4b', { accent: '#ef476f', c2: '#06d6a0' }),
+      O('basket', 372, 372, 1, '#8a5a2b', { accent: '#ffd166', c2: '#e63946' }),
+      O('lamp', 262, 352, 1, '#ffd166'),
+      O('lamp', 512, 356, 0.9, '#ff9f1c'),
+      O('bicycle', 470, 386, 0.9, '#2a9d8f', { accent: '#ef476f' }),
+      O('bird', 250, 104, 0.85, '#4361ee', { c2: '#b8c6ff' }),
+      O('flowers', 56, 392, 0.95, '#ffd166', { seed: 61, accent: '#9d4edd' }),
+      O('signpost', 300, 404, 0.85, '#c1443c'),
+    ],
+    diffs: [
+      { o: 2, type: 'flag', to: '#4361ee', label: 'the purple stall flag changed' },
+      { o: 4, type: 'recolor', to: '#06d6a0', label: 'the pink umbrella turned green' },
+      { o: 5, type: 'recolor2', to: '#ef476f', label: 'the blue umbrella stripes changed' },
+      { o: 11, type: 'gone', label: 'the market bird flew off' },
+      { o: 6, type: 'accent', to: '#4361ee', label: 'the fruit basket changed' },
+      { o: 10, type: 'recolor', to: '#e63946', label: 'the bicycle turned red' },
+      { o: 8, type: 'gone', label: 'a lantern post vanished' },
+      { o: 13, type: 'flip', label: 'the signpost points the other way' },
+      { o: 1, type: 'move', dx: 42, dy: 12, label: 'a cloud drifted over the market' },
+      { type: 'extra', obj: O('kite', 410, 96, 0.9, '#9d4edd', { c2: '#ffd166', accent: '#118ab2' }), label: 'a kite appeared above the stalls' },
+    ],
+  },
+  {
+    id: 'glacier', name: 'Glacier Morning', place: 'Blue ice under a pale sun',
+    sky: ['#e0fbfc', '#98c1d9'], ground: '#edf6f9', time: 140,
+    objects: [
+      O('sun', 92, 62, 0.9, '#ffe8a3'),
+      O('cloud', 300, 50, 0.9, '#ffffff'),
+      O('cloud', 478, 86, 0.7, '#f1faee'),
+      O('tree', 78, 268, 1, '#1d3557', { c2: '#2a6f97', accent: '#ffffff' }),
+      O('tree', 492, 258, 0.95, '#14532d', { c2: '#2d6a4f', accent: '#ffd166' }),
+      O('hut', 280, 252, 1, '#c1443c', { flag: '#118ab2', accent: '#ffd166' }),
+      O('boat', 150, 360, 0.95, '#4361ee', { c2: '#ffffff', accent: '#ef476f' }),
+      O('boat', 428, 374, 0.85, '#e76f51', { c2: '#ffe8c2', accent: '#118ab2', flip: 1 }),
+      O('rock', 356, 398, 1, '#8d99ae', { accent: '#ffffff' }),
+      O('rock', 196, 404, 0.8, '#6d6875', { accent: '#a8dadc' }),
+      O('bird', 180, 112, 0.85, '#ffffff', { c2: '#a8dadc' }),
+      O('bird', 398, 128, 0.8, '#457b9d', { c2: '#ffffff', flip: 1 }),
+      O('lamp', 512, 348, 0.9, '#ffd166'),
+      O('signpost', 84, 386, 0.9, '#118ab2'),
+    ],
+    diffs: [
+      { o: 5, type: 'flag', to: '#e63946', label: 'the cabin flag turned red' },
+      { o: 6, type: 'recolor2', to: '#ffd166', label: 'the blue boat sail turned yellow' },
+      { o: 10, type: 'gone', label: 'the white bird left the ice' },
+      { o: 3, type: 'accent', to: '#ef476f', label: 'the pine decorations turned pink' },
+      { o: 7, type: 'flip', label: 'the orange boat turned around' },
+      { o: 0, type: 'move', dx: 36, dy: 14, label: 'the pale sun drifted' },
+      { o: 12, type: 'gone', label: 'the ice lantern vanished' },
+      { o: 13, type: 'flip', label: 'the trail sign flipped' },
+      { o: 2, type: 'gone', label: 'a cloud vanished' },
+      { type: 'extra', obj: O('bird', 300, 150, 0.85, '#ef476f', { c2: '#ffd6dd' }), label: 'a pink bird arrived' },
+    ],
+  },
+  {
+    id: 'oasis', name: 'Desert Oasis', place: 'Palms around still water',
+    sky: ['#ffe5b4', '#ffd6a5'], ground: '#e9c46a', time: 135,
+    objects: [
+      O('sun', 486, 64, 1.05, '#fb8500'),
+      O('cloud', 140, 56, 0.8, '#fff7e6'),
+      O('palm', 96, 240, 1.15, '#2a9d5c'),
+      O('palm', 472, 232, 1.05, '#1b7a43'),
+      O('palm', 300, 206, 0.85, '#40916c'),
+      O('hut', 196, 286, 0.95, '#bc6c25', { flag: '#e63946', accent: '#118ab2' }),
+      O('umbrella', 392, 330, 1, '#e63946', { c2: '#ffffff' }),
+      O('basket', 300, 386, 1.05, '#c98a4b', { accent: '#fb8500', c2: '#ef476f' }),
+      O('rock', 120, 392, 0.95, '#9c6644', { accent: '#ffd166' }),
+      O('flowers', 478, 392, 0.95, '#ef476f', { seed: 71, accent: '#ffffff' }),
+      O('bird', 250, 104, 0.85, '#118ab2', { c2: '#a8dadc' }),
+      O('bicycle', 452, 386, 0.85, '#9d4edd', { accent: '#ffd166' }),
+      O('signpost', 66, 348, 0.9, '#7a4a21'),
+    ],
+    diffs: [
+      { o: 5, type: 'flag', to: '#118ab2', label: 'the oasis hut flag changed' },
+      { o: 6, type: 'recolor', to: '#4361ee', label: 'the umbrella turned blue' },
+      { o: 10, type: 'gone', label: 'the oasis bird flew away' },
+      { o: 7, type: 'accent', to: '#06d6a0', label: 'the date basket changed' },
+      { o: 11, type: 'recolor', to: '#06d6a0', label: 'the bicycle turned green' },
+      { o: 0, type: 'move', dx: -40, dy: 18, label: 'the desert sun drifted' },
+      { o: 9, type: 'recolor', to: '#4361ee', label: 'the oasis flowers turned blue' },
+      { o: 12, type: 'flip', label: 'the signpost flipped' },
+      { o: 1, type: 'gone', label: 'the only cloud vanished' },
+      { type: 'extra', obj: O('kite', 360, 110, 0.9, '#06d6a0', { c2: '#ffffff', accent: '#e63946' }), label: 'a kite rose over the palms' },
+    ],
+  },
+  {
+    id: 'harbor', name: 'Harbor Dawn', place: 'Fishing boats at first light',
+    sky: ['#ffd6a5', '#a8dadc'], ground: '#457b9d', time: 130,
+    objects: [
+      O('sun', 280, 70, 1, '#ffb703'),
+      O('cloud', 96, 54, 0.85, '#ffffff'),
+      O('cloud', 470, 60, 0.8, '#fff1d6'),
+      O('boat', 120, 316, 1.1, '#c1443c', { c2: '#ffffff', accent: '#ffd166' }),
+      O('boat', 300, 342, 1, '#118ab2', { c2: '#ffd166', accent: '#ef476f' }),
+      O('boat', 468, 318, 0.95, '#2a9d8f', { c2: '#ffffff', accent: '#4361ee', flip: 1 }),
+      O('hut', 66, 220, 0.9, '#7a4a21', { flag: '#e63946', accent: '#118ab2' }),
+      O('lamp', 512, 238, 1, '#ffd166'),
+      O('bird', 180, 118, 0.85, '#ffffff', { c2: '#ffd6dd' }),
+      O('bird', 392, 104, 0.8, '#457b9d', { c2: '#ffffff', flip: 1 }),
+      O('basket', 208, 398, 0.95, '#8a5a2b', { accent: '#ef476f', c2: '#ffd166' }),
+      O('umbrella', 392, 392, 0.9, '#9d4edd', { c2: '#ffffff' }),
+      O('signpost', 300, 404, 0.85, '#c1443c'),
+      O('kite', 470, 140, 0.8, '#ef476f', { c2: '#ffd166', accent: '#118ab2' }),
+    ],
+    diffs: [
+      { o: 3, type: 'recolor2', to: '#a8dadc', label: 'the red boat sail changed' },
+      { o: 5, type: 'flip', label: 'the green boat turned around' },
+      { o: 8, type: 'gone', label: 'a harbor bird left' },
+      { o: 6, type: 'flag', to: '#118ab2', label: 'the boathouse flag changed' },
+      { o: 13, type: 'recolor', to: '#4361ee', label: 'the harbor kite turned blue' },
+      { o: 0, type: 'move', dx: 38, dy: 10, label: 'the dawn sun drifted' },
+      { o: 10, type: 'accent', to: '#06d6a0', label: 'the fish basket changed' },
+      { o: 12, type: 'flip', label: 'the dock sign flipped' },
+      { o: 7, type: 'gone', label: 'the harbor lantern vanished' },
+      { type: 'extra', obj: O('boat', 210, 300, 0.6, '#9d4edd', { c2: '#ffffff', accent: '#ffd166' }), label: 'a fourth boat slipped in' },
     ],
   },
 ];
@@ -275,11 +404,110 @@ function paintCoffeeRows(ctx) {
   ctx.bezierCurveTo(200, 356, 340, 404, 536, 330); ctx.stroke();
 }
 
+function paintMarketGround(ctx) {
+  distantHills(ctx, '#f4d58d', '#e9c46a', 250);
+  ctx.fillStyle = '#e9c46a'; ctx.fillRect(0, 292, PANEL_W, PANEL_H - 292);
+  // striped stall awnings along the back row
+  const awnings = ['#ef476f', '#118ab2', '#06d6a0', '#9d4edd', '#fb8500'];
+  awnings.forEach((colour, i) => {
+    const x = 18 + i * 112;
+    ctx.fillStyle = colour;
+    ctx.beginPath(); ctx.moveTo(x, 268); ctx.lineTo(x + 52, 238);
+    ctx.lineTo(x + 104, 268); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    for (let s = 0; s < 4; s++) ctx.fillRect(x + 14 + s * 24, 252 - (s % 2) * 4, 11, 16);
+  });
+  // bunting strung between the stalls, identical on both panels
+  const rnd = seededRandom(4242);
+  ctx.strokeStyle = 'rgba(90,60,20,0.55)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 150);
+  ctx.quadraticCurveTo(280, 196, PANEL_W, 142); ctx.stroke();
+  for (let i = 0; i < 16; i++) {
+    const x = 18 + i * 34, y = 158 + Math.sin(i / 2.4) * 13;
+    ctx.fillStyle = awnings[i % awnings.length];
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 16, y);
+    ctx.lineTo(x + 8, y + 18); ctx.closePath(); ctx.fill();
+    void rnd;
+  }
+  ctx.fillStyle = 'rgba(150,100,40,0.35)';
+  for (let x = 0; x < PANEL_W; x += 56) ctx.fillRect(x, 356, 40, 5);
+}
+
+function paintGlacierIce(ctx) {
+  // jagged blue ice peaks behind a frozen lake
+  const peaks = [[0, 300, 120, 130], [90, 300, 230, 92], [210, 300, 340, 150],
+    [330, 300, 450, 104], [440, 300, 560, 168]];
+  peaks.forEach(([x0, y0, x1, y1], i) => {
+    ctx.fillStyle = i % 2 ? '#a8dadc' : '#caf0f8';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
+    ctx.lineTo(x1 + 130, y0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.moveTo(x1 - 24, y1 + 42); ctx.lineTo(x1, y1);
+    ctx.lineTo(x1 + 26, y1 + 44); ctx.lineTo(x1 + 6, y1 + 34);
+    ctx.lineTo(x1 - 8, y1 + 46); ctx.closePath(); ctx.fill();
+  });
+  const g = ctx.createLinearGradient(0, 292, 0, PANEL_H);
+  g.addColorStop(0, '#e0fbfc'); g.addColorStop(1, '#98c1d9');
+  ctx.fillStyle = g; ctx.fillRect(0, 292, PANEL_W, PANEL_H - 292);
+  ctx.strokeStyle = 'rgba(70,130,170,0.5)'; ctx.lineWidth = 2;
+  const rnd = seededRandom(777);
+  for (let i = 0; i < 14; i++) {
+    const x = rnd() * 500 + 20, y = 312 + rnd() * 92;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.lineTo(x + 26 + rnd() * 40, y + (rnd() - 0.5) * 14); ctx.stroke();
+  }
+}
+
+function paintOasisDunes(ctx) {
+  const dunes = [['#f4d58d', 238], ['#e9c46a', 286], ['#dda448', 338]];
+  dunes.forEach(([colour, y], i) => {
+    ctx.fillStyle = colour;
+    ctx.beginPath(); ctx.moveTo(0, y + 30);
+    ctx.bezierCurveTo(150 + i * 40, y - 44, 360 - i * 30, y + 40, PANEL_W, y - 12);
+    ctx.lineTo(PANEL_W, PANEL_H); ctx.lineTo(0, PANEL_H); ctx.closePath(); ctx.fill();
+  });
+  // the still oasis pool in the middle distance
+  const g = ctx.createRadialGradient(280, 348, 30, 280, 356, 190);
+  g.addColorStop(0, '#a8ecff'); g.addColorStop(1, '#118ab2');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(280, 356, 196, 42, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(280, 356, 150, 28, 0, 0.3, Math.PI - 0.3); ctx.stroke();
+}
+
+function paintHarborWater(ctx) {
+  distantHills(ctx, '#95b8a2', '#5e8c61', 262);
+  const g = ctx.createLinearGradient(0, 252, 0, PANEL_H);
+  g.addColorStop(0, '#7fc8bc'); g.addColorStop(1, '#1d5c7a');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(0, 282);
+  ctx.bezierCurveTo(170, 264, 380, 296, PANEL_W, 276);
+  ctx.lineTo(PANEL_W, PANEL_H); ctx.lineTo(0, PANEL_H); ctx.closePath(); ctx.fill();
+  // wooden dock planks across the foreground
+  ctx.fillStyle = '#8a5a2b'; ctx.fillRect(0, 392, PANEL_W, 28);
+  ctx.fillStyle = 'rgba(60,35,10,0.55)';
+  for (let x = 8; x < PANEL_W; x += 44) ctx.fillRect(x, 392, 4, 28);
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2.4;
+  const rnd = seededRandom(31337);
+  for (let i = 0; i < 24; i++) {
+    const x = rnd() * 520 + 12, y = 292 + rnd() * 88, w = 16 + rnd() * 34;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.stroke();
+  }
+  // sunrise path glittering toward the viewer
+  ctx.fillStyle = 'rgba(255,209,102,0.4)';
+  ctx.beginPath(); ctx.moveTo(262, 282); ctx.lineTo(300, 282);
+  ctx.lineTo(336, 392); ctx.lineTo(226, 392); ctx.closePath(); ctx.fill();
+}
+
 const BACKGROUNDS = {
   terraces: (ctx) => { distantHills(ctx, '#a7c4a0', '#7fb069', 220); paintTerraceBands(ctx); },
   reef: paintReefWater,
   'volcano-lake': paintCraterLake,
   coffee: paintCoffeeRows,
+  market: paintMarketGround,
+  glacier: paintGlacierIce,
+  oasis: paintOasisDunes,
+  harbor: paintHarborWater,
 };
 
 export function paintScene(ctx, scene, variant) {
