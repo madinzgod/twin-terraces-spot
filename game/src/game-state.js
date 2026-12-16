@@ -1,4 +1,7 @@
-// game-state.js — the hunt itself: finds, streaks, time pressure, hints.
+// game-state.js — the hunt itself: finds, streaks, time pressure, hints,
+// a 2x magnifier loupe that follows the mouse over either panel, and a
+// living ambient layer (drifting birds, shimmering light) painted
+// identically on both panels so it can never fake a difference.
 
 import { SCENES, paintScene, diffMarker, PANEL_W, PANEL_H } from './scenes-daylight.js';
 import * as sfx from './audio-synth.js';
@@ -12,6 +15,8 @@ export class TwinTerracesGame {
     this.score = 0;
     this.totalFound = 0;
     this.cleared = new Set();
+    this.loupe = null; // {panel: 0|1, x, y} while the mouse hovers a panel
+    this.campaignFound = new Set(); // "world:diff" across the whole campaign
     this.resetWorld(0);
     this.bindInput();
     this.lastTick = performance.now();
@@ -41,6 +46,7 @@ export class TwinTerracesGame {
 
   startCampaign() {
     this.score = 0; this.totalFound = 0; this.cleared = new Set();
+    this.campaignFound = new Set();
     this.resetWorld(0);
   }
 
@@ -48,9 +54,68 @@ export class TwinTerracesGame {
     const { left, right } = this.els;
     paintScene(left.getContext('2d'), this.scene, 0);
     paintScene(right.getContext('2d'), this.scene, this.blink ? 0 : 1);
+    this.drawAmbient(left.getContext('2d'));
+    this.drawAmbient(right.getContext('2d'));
     this.drawMarkers(left.getContext('2d'));
     this.drawMarkers(right.getContext('2d'));
+    if (this.loupe) this.drawLoupe(this.loupe.panel === 0 ? left : right);
     this.updateHud();
+  }
+
+  // Living air over both paintings: three birds ride a slow sine across
+  // the sky and light shimmers low over the ground. Same clock, same
+  // pixels on both panels — atmosphere, never a lie.
+  drawAmbient(ctx) {
+    const t = performance.now() / 1000;
+    ctx.strokeStyle = 'rgba(29,53,87,0.55)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const x = ((t * (14 + i * 5) + i * 190) % (PANEL_W + 80)) - 40;
+      const y = 44 + i * 26 + Math.sin(t * 1.7 + i * 2.1) * 7;
+      const flap = Math.sin(t * 9 + i * 1.9) * 5;
+      ctx.beginPath();
+      ctx.moveTo(x - 11, y + flap); ctx.quadraticCurveTo(x - 4, y - 4, x, y);
+      ctx.quadraticCurveTo(x + 4, y - 4, x + 11, y + flap); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.20)';
+    for (let i = 0; i < 7; i++) {
+      const x = (i * 83 + Math.sin(t * 0.9 + i) * 16 + PANEL_W) % PANEL_W;
+      const y = 330 + (i % 3) * 26 + Math.cos(t * 1.3 + i * 1.7) * 4;
+      ctx.beginPath(); ctx.ellipse(x, y, 20, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // The loupe: a brass-rimmed 2x lens over the hovered panel. It copies
+  // the panel as just painted (markers and all) into an offscreen
+  // snapshot first, so the lens never magnifies itself.
+  drawLoupe(canvas) {
+    const { x, y } = this.loupe;
+    const R = 74, ZOOM = 2;
+    if (!this.loupeSnap) {
+      this.loupeSnap = document.createElement('canvas');
+      this.loupeSnap.width = PANEL_W; this.loupeSnap.height = PANEL_H;
+    }
+    this.loupeSnap.getContext('2d').drawImage(canvas, 0, 0);
+    const ctx = canvas.getContext('2d');
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(this.loupeSnap,
+      x - R / ZOOM, y - R / ZOOM, (R * 2) / ZOOM, (R * 2) / ZOOM,
+      x - R, y - R, R * 2, R * 2);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2);
+    ctx.strokeStyle = '#b45309'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, R - 5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; ctx.stroke();
+    // handle, angled down-right like a held magnifier
+    ctx.strokeStyle = '#7a4a21'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + R * 0.72, y + R * 0.72);
+    ctx.lineTo(x + R * 0.72 + 34, y + R * 0.72 + 34); ctx.stroke();
+    ctx.fillStyle = '#b45309';
+    ctx.beginPath(); ctx.arc(x, y - R - 12, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '900 12px system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('2×', x, y - R - 11);
   }
 
   drawMarkers(ctx) {
@@ -99,6 +164,7 @@ export class TwinTerracesGame {
     e.worldName.textContent = `${this.sceneIndex + 1}/${SCENES.length} · ${this.scene.name}`;
     e.remaining.textContent = String(this.remaining);
     e.foundCount.textContent = `${this.found.size} found`;
+    if (e.campaign) e.campaign.textContent = `${this.campaignFound.size}/${TOTAL_DIFFS}`;
     e.score.textContent = String(this.score);
     e.streak.textContent = this.streak > 1 ? `STREAK ×${this.streak}` : '—';
     const t = Math.max(0, Math.ceil(this.timeLeft));
@@ -109,12 +175,16 @@ export class TwinTerracesGame {
     e.hintBtn.textContent = `Hint (${this.hintsLeft}) · H`;
     e.dots.innerHTML = this.scene.diffs.map((_, i) =>
       `<span class="dot${this.found.has(i) ? ' on' : ''}"></span>`).join('');
-    e.worldStrip.innerHTML = SCENES.map((s, i) =>
-      `<button class="world-chip${i === this.sceneIndex ? ' active' : ''}` +
-      `${this.cleared.has(i) ? ' cleared' : ''}" data-world="${i}">` +
-      `${this.cleared.has(i) ? '✓ ' : ''}${s.name}</button>`).join('');
-    e.worldStrip.querySelectorAll('[data-world]').forEach((b) =>
-      b.addEventListener('click', () => this.resetWorld(Number(b.dataset.world))));
+    const stripKey = `${this.sceneIndex}|${[...this.cleared].sort().join(',')}`;
+    if (this.stripKey !== stripKey) {
+      this.stripKey = stripKey;
+      e.worldStrip.innerHTML = SCENES.map((s, i) =>
+        `<button class="world-chip${i === this.sceneIndex ? ' active' : ''}` +
+        `${this.cleared.has(i) ? ' cleared' : ''}" data-world="${i}">` +
+        `${this.cleared.has(i) ? '✓ ' : ''}${s.name}</button>`).join('');
+      e.worldStrip.querySelectorAll('[data-world]').forEach((b) =>
+        b.addEventListener('click', () => this.resetWorld(Number(b.dataset.world))));
+    }
   }
 
   guess(x, y) {
@@ -128,6 +198,7 @@ export class TwinTerracesGame {
     });
     if (best >= 0) {
       this.found.add(best);
+      this.campaignFound.add(`${this.sceneIndex}:${best}`);
       this.totalFound++;
       this.streak++;
       const gained = 100 + (this.streak - 1) * 25;
@@ -202,11 +273,17 @@ export class TwinTerracesGame {
         y: (ev.clientY - r.top) / r.height * PANEL_H,
       };
     };
-    [this.els.left, this.els.right].forEach((canvas) =>
+    [this.els.left, this.els.right].forEach((canvas, panel) => {
       canvas.addEventListener('click', (ev) => {
         const p = toPanel(canvas, ev);
         this.guess(p.x, p.y);
-      }));
+      });
+      canvas.addEventListener('pointermove', (ev) => {
+        const p = toPanel(canvas, ev);
+        this.loupe = { panel, x: p.x, y: p.y };
+      });
+      canvas.addEventListener('pointerleave', () => { this.loupe = null; });
+    });
     this.els.hintBtn.addEventListener('click', () => this.useHint());
     this.els.retryBtn.addEventListener('click', () => this.resetWorld(this.sceneIndex));
     this.els.restartBtn.addEventListener('click', () => this.startCampaign());
@@ -251,7 +328,10 @@ export class TwinTerracesGame {
         sfx.playTick();
       if (this.timeLeft <= 0) { this.timeLeft = 0; this.timeUp(); }
       this.updateHud();
-      if (this.hintIndex >= 0 || this.flash) this.renderAll();
+      // the ambient layer and loupe are alive: repaint every frame
+      this.renderAll();
+    } else if (this.loupe) {
+      this.renderAll();
     }
     requestAnimationFrame(this.loop);
   }
@@ -263,9 +343,31 @@ export class TwinTerracesGame {
     this.score = score;
     this.timeLeft = timeLeft;
     this.streak = Math.min(foundCount, 5);
-    for (let i = 0; i < foundCount; i++) this.found.add(i);
-    this.totalFound = foundCount;
-    this.message = `${this.scene.place}. ${this.remaining} lies still hiding.`;
+    for (let i = 0; i < foundCount; i++) {
+      this.found.add(i);
+      this.campaignFound.add(`${worldIndex}:${i}`);
+    }
+    // earlier worlds already cleared in the staged campaign
+    for (let w = 0; w < worldIndex; w++) {
+      this.cleared.add(w);
+      for (let i = 0; i < SCENES[w].diffs.length; i++)
+        this.campaignFound.add(`${w}:${i}`);
+    }
+    this.totalFound = this.campaignFound.size;
+    // park the loupe over a still-hiding lie on the lying panel, the
+    // exact moment the lens earns its keep
+    const hiding = this.scene.diffs
+      .map((d, i) => ({ d, i, m: diffMarker(this.scene, d) }))
+      .filter(({ i, m }) => !this.found.has(i) && m.y > 80 && m.y < 385 && m.x > 80 && m.x < 480)
+      .sort((a, b) => Math.abs(a.m.y - 230) - Math.abs(b.m.y - 230))[0];
+    if (hiding) {
+      this.loupe = {
+        panel: 1,
+        x: Math.min(466, Math.max(94, hiding.m.x)),
+        y: Math.min(326, Math.max(104, hiding.m.y)),
+      };
+    }
+    this.message = `${this.scene.place}. ${this.remaining} lies still hiding — loupe at 2×.`;
     this.renderAll();
   }
 }

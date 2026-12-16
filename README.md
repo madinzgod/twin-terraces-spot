@@ -20,8 +20,14 @@ painters — no image files, no network, no build step.
   badge mark the find on **both** panels, and the red **STILL HIDING**
   counter drops.
 - A miss costs 5 seconds and reports **warm** or **cold**.
-- Finds build a streak multiplier; the loupe hint rings one hiding
+- Finds build a streak multiplier; the hint rings one hiding
   place for −40 points (3 per world).
+- Hover either picture and a brass-rimmed **2× magnifier loupe**
+  follows your mouse, enlarging paint, markers and all — park it over
+  a suspect corner and compare. Birds drift and light shimmers over
+  both panels in identical pixels, so the living air never fakes a lie.
+- The HUD tracks the whole campaign: **CAMPAIGN n/80** across all
+  eight worlds, cleared worlds ticked on their chips.
 - Hold **B** (or the BLINK button) to flash the honest picture over
   the lying one and watch the lies jump.
 - Arrow keys aim a crosshair, Enter marks — full keyboard play.

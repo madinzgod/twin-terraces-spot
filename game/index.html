@@ -18,6 +18,7 @@
       <small>STILL HIDING</small>
     </div>
     <div class="stat"><small>FOUND</small><strong id="found-count">0 found</strong></div>
+    <div class="stat"><small>CAMPAIGN</small><strong id="campaign">0/80</strong></div>
     <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
     <div class="stat"><small>STREAK</small><strong id="streak">—</strong></div>
     <div class="stat timer-stat">
@@ -50,7 +51,7 @@
   </nav>
   <nav id="world-strip" aria-label="worlds"></nav>
   <footer>
-    Click either picture where they disagree · arrows + Enter aim · miss = −5s, warm or cold ·
+    Hover for the 2× loupe · click where they disagree · arrows + Enter aim · miss = −5s ·
     hold B to blink-compare · 8 daylight worlds, 80 hidden lies, every one painted by code
   </footer>
 </main>
@@ -63,6 +64,7 @@ const game = new TwinTerracesGame({
   worldName: document.getElementById('world-name'),
   remaining: document.getElementById('remaining'),
   foundCount: document.getElementById('found-count'),
+  campaign: document.getElementById('campaign'),
   score: document.getElementById('score'),
   streak: document.getElementById('streak'),
   timer: document.getElementById('timer'),
