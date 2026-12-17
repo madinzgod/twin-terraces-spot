@@ -310,10 +310,103 @@ export function paintScene(ctx, scene, variant) {
     ctx.arc(sparkle() * PANEL_W, sparkle() * PANEL_H, 1.3 + sparkle() * 1.8, 0, Math.PI * 2);
     ctx.fill();
   }
+  paintConservatoryDetail(ctx, scene);
   // soft vignette so both panels share one photographic style
-  const v = ctx.createRadialGradient(280, 200, 190, 280, 210, 430);
-  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(30,40,30,0.16)');
+  const v = ctx.createRadialGradient(280, 200, 170, 280, 210, 440);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(16,26,18,0.30)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, PANEL_W, PANEL_H);
+}
+
+// Gilded Conservatory detail layer (v8): dense painted dressing that is
+// IDENTICAL on both panels (seeded, variant-independent) so it can never
+// be mistaken for a lie — hanging vines + lantern glow across the top,
+// god-ray light shafts, foreground foliage silhouettes in the corners,
+// drifting fireflies and a fine grain. This is what lifts each flat
+// daylight scene toward a curated plate without touching the 12 diffs.
+function paintConservatoryDetail(ctx, scene) {
+  const rnd = seededRandom(777001);
+  // god-ray shafts from the upper left
+  ctx.save();
+  ctx.globalCompositeOperation = 'overlay';
+  for (let i = 0; i < 4; i++) {
+    const x = 40 + i * 130 + rnd() * 40;
+    const ray = ctx.createLinearGradient(x, 0, x + 150, PANEL_H);
+    ray.addColorStop(0, 'rgba(255,236,170,0.30)');
+    ray.addColorStop(1, 'rgba(255,236,170,0)');
+    ctx.fillStyle = ray;
+    ctx.beginPath();
+    ctx.moveTo(x, 0); ctx.lineTo(x + 52, 0);
+    ctx.lineTo(x + 190, PANEL_H); ctx.lineTo(x + 90, PANEL_H);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  // hanging vines with leaves + warm lanterns along the top edge
+  for (let i = 0; i < 9; i++) {
+    const x = 24 + i * 64 + rnd() * 22;
+    const len = 44 + rnd() * 74;
+    ctx.strokeStyle = 'rgba(24,64,40,0.85)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, -4);
+    ctx.quadraticCurveTo(x + 10 - rnd() * 20, len * 0.55, x + 6 - rnd() * 12, len);
+    ctx.stroke();
+    for (let j = 0; j < 7; j++) {
+      const t = j / 7, lx = x + Math.sin(t * 5 + i) * 9, ly = 6 + t * len;
+      ctx.fillStyle = j % 2 ? 'rgba(34,96,54,0.92)' : 'rgba(52,128,72,0.92)';
+      ctx.beginPath();
+      ctx.ellipse(lx + (j % 2 ? 9 : -9), ly, 10, 5, (j % 2 ? -0.7 : 0.7), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (i % 2 === 0) {
+      const ly = len + 16;
+      const glow = ctx.createRadialGradient(x, ly, 2, x, ly, 34);
+      glow.addColorStop(0, 'rgba(255,214,120,0.85)');
+      glow.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(x, ly, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffdf8e';
+      ctx.beginPath(); ctx.ellipse(x, ly, 8, 11, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(122,84,20,0.9)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(x, ly, 8, 11, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  // foreground foliage silhouettes, bottom corners (depth framing)
+  const leafCluster = (cx, cy, flip) => {
+    for (let i = 0; i < 16; i++) {
+      const a = (-0.25 - rnd() * 1.15) * flip;
+      const d = 14 + rnd() * 78;
+      const lx = cx + Math.cos(a) * d * flip, ly = cy + Math.sin(a) * d * 0.62;
+      ctx.fillStyle = `rgba(${14 + rnd() * 22},${52 + rnd() * 40},${30 + rnd() * 24},0.94)`;
+      ctx.beginPath();
+      ctx.ellipse(lx, ly, 17 + rnd() * 15, 7 + rnd() * 5, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  leafCluster(-6, PANEL_H + 8, 1);
+  leafCluster(PANEL_W + 6, PANEL_H + 8, -1);
+  leafCluster(-10, 26, 1);
+  leafCluster(PANEL_W + 10, 26, -1);
+  // brass corner flourishes inside each plate
+  ctx.strokeStyle = 'rgba(201,162,39,0.85)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  const corner = (x, y, sx, sy) => {
+    ctx.beginPath();
+    ctx.moveTo(x + 34 * sx, y); ctx.lineTo(x, y); ctx.lineTo(x, y + 34 * sy);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(232,199,102,0.95)';
+    ctx.beginPath(); ctx.arc(x + 7 * sx, y + 7 * sy, 3.4, 0, Math.PI * 2); ctx.fill();
+  };
+  corner(8, 8, 1, 1); corner(PANEL_W - 8, 8, -1, 1);
+  corner(8, PANEL_H - 8, 1, -1); corner(PANEL_W - 8, PANEL_H - 8, -1, -1);
+  // fireflies / dust motes in the light
+  for (let i = 0; i < 42; i++) {
+    const x = rnd() * PANEL_W, y = rnd() * PANEL_H, r = 1 + rnd() * 2.2;
+    ctx.fillStyle = `rgba(255,232,160,${0.25 + rnd() * 0.5})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  // fine painterly grain
+  ctx.fillStyle = 'rgba(20,30,20,0.10)';
+  for (let i = 0; i < 260; i++) {
+    ctx.fillRect(rnd() * PANEL_W, rnd() * PANEL_H, 1.6, 1.6);
+  }
+  void scene;
 }
 
 // ---------------------------------------------------------------------------
